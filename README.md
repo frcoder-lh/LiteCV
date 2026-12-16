@@ -4,14 +4,14 @@
 
 ## 在线预览
 
-部署到 GitHub Pages 后，访问仓库 Pages 地址即可查看；也可以直接下载 `index.html` 双击打开。
+部署到 GitHub Pages 后，访问仓库 Pages 地址即可查看产品官网；打开示例简历 HTML 可体验完整的浏览、编辑与导出流程。
 
 ## 目录结构
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 站点入口，与简历 HTML 内容一致，供 GitHub Pages / 静态托管直接访问 |
-| `LiteCV · 李慕珵 - AI 全栈工程师 · 简历.html` | 简历源文件（单文件，样式与脚本全部内联） |
+| `index.html` | 产品官网首页，介绍 LiteCV 的功能特性、使用流程与文件格式，供 GitHub Pages / 静态托管直接访问 |
+| `LiteCV · 李慕珵 - AI 全栈工程师 · 简历.html` | 示例简历，也是 LiteCV 生成的简历源文件（单文件，样式与脚本全部内联） |
 | `LiteCV · 李慕珵 - AI 全栈工程师 · 简历.md` | 简历的 Markdown 版本，便于纯文本维护 |
 | `LiteCV · 李慕珵 - AI 全栈工程师 · 简历.pdf` | 导出的 PDF 版本 |
 

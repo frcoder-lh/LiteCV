@@ -1,1263 +1,697 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiteCV · 李慕珵 - AI 全栈工程师 · 简历</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%23222222'/%3E%3Cpath%20d='M6.5%204.5h7L18%209v10.5H6.5z'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M13.5%204.5V9H18'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%2013h6M9%2016h4'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="author" content="李慕珵">
-<meta name="description" content="李慕珵，AI 全栈工程师简历。">
-<meta name="keywords" content="李慕珵,AI全栈工程师,Java,服务端研发,全栈工程师,AI Agent,微服务,高并发,简历">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "李慕珵",
-  "jobTitle": "AI 全栈工程师",
-  "description": "李慕珵，AI 全栈工程师。",
-  "telephone": "138-0013-5678",
-  "email": "frcoder.lh@hotmail.com",
-  "sameAs": [
-    "https://github.com/frcoder-lh",
-    "http://blog.csdn.net/u012107143"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "杭州",
-    "addressCountry": "CN"
-  },
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "云州大学"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "云州理工大学"
-    }
-  ],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "夸父气候修复局"
-  },
-  "knowsAbout": [
-    "Java",
-    "微服务",
-    "AIGC 工程化",
-    "AI 全栈",
-    "AI Agent",
-    "音视频转写",
-    "高并发服务端架构"
-  ]
-}</script>
+<title>LiteCV · 单文件在线简历，打开浏览器就能写</title>
+<meta name="description" content="LiteCV 是一款单文件、零依赖的在线简历工具：打开即浏览，点击即编辑，支持更换头像、Markdown 导入导出与打印导出 PDF。">
+<meta name="keywords" content="LiteCV,在线简历,简历模板,单文件简历,HTML简历,Markdown简历,导出PDF">
+<meta name="author" content="LiteCV">
+<meta property="og:title" content="LiteCV · 单文件在线简历">
+<meta property="og:description" content="打开即浏览，点击即编辑。单文件、零依赖的在线简历工具。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%2316161b'/%3E%3Cpath%20d='M6.5%204.5h7L18%209v10.5H6.5z'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M13.5%204.5V9H18'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%2013h6M9%2016h4'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --ink:#111;
-    --text:#222;
-    --link:#1a4f8a;
-    --link-soft:rgba(26,79,138,.28);
-    --edit-rgb:11,122,90;
+    --paper:#f5f2ea;
+    --paper-2:#fbf9f4;
+    --ink:#16161b;
+    --text:#2c2e35;
+    --muted:#6b6f7a;
+    --line:#ddd7c9;
+    --accent:#1b6b57;
+    --accent-ink:#0f3f33;
+    --accent-soft:rgba(27,107,87,.1);
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --radius-btn:999px;
+    --radius-card:14px;
+    --radius-tag:6px;
   }
 
-  *{ box-sizing:border-box; }
-
-  html{ -webkit-text-size-adjust:100%; }
-
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
   body{
-    margin:0;
-    background:#eef0f2;
+    font-family:var(--sans);
     color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",sans-serif;
-    font-size:13px;
+    background:var(--paper);
     line-height:1.7;
     -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(22,22,27,.045) 1px, transparent 1px);
+    background-size:22px 22px;
   }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; }
+  .wrap{ width:min(1160px, calc(100% - 48px)); margin-inline:auto; }
 
-  /* ===== 工具条（不打印） ===== */
-  .toolbar{
+  /* ===== 导航 ===== */
+  header.nav{
     position:sticky; top:0; z-index:50;
-    display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;
-    padding:10px 16px;
-    background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(180%) blur(8px);
-    border-bottom:1px solid #e3e3e3;
-    font-size:12.5px;
+    background:rgba(245,242,234,.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s, background .25s;
   }
-  .toolbar .brand{ display:inline-flex; align-items:center; gap:8px; margin-right:auto; font-size:22px; font-weight:800; color:var(--text); letter-spacing:.3px; line-height:1; }
-  .brand-logo{ width:28px; height:28px; flex:none; display:block; }
-  .brand-logo rect{ fill:var(--text); }
-  .brand-logo path{ fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  header.nav.scrolled{ border-bottom-color:var(--line); background:rgba(245,242,234,.94); }
+  .nav-inner{ height:64px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .brand{ display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:18px; color:var(--ink); letter-spacing:.01em; }
+  .brand svg{ width:28px; height:28px; }
+  .brand svg rect{ fill:var(--ink); }
+  .brand svg path{ stroke:#fff; fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
+  .nav-links{ display:flex; align-items:center; gap:28px; font-size:14.5px; color:var(--text); }
+  .nav-links a{ position:relative; padding:6px 0; transition:color .2s; }
+  .nav-links a:hover{ color:var(--accent); }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 18px; border-radius:var(--radius-btn);
+    background:var(--ink); color:#fff; font-size:14px; font-weight:600;
+    transition:transform .2s, background .2s;
+  }
+  .nav-cta:hover{ background:var(--accent); transform:translateY(-1px); }
+  .nav-toggle{ display:none; width:40px; height:40px; border:1px solid var(--line); border-radius:10px; background:var(--paper-2); cursor:pointer; align-items:center; justify-content:center; }
+  .nav-toggle svg{ width:20px; height:20px; stroke:var(--ink); fill:none; stroke-width:1.8; stroke-linecap:round; }
+
+  /* ===== 通用 ===== */
+  section{ padding:96px 0; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:5px 12px; border-radius:var(--radius-tag);
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  h2.sec-title{
+    font-family:var(--serif); font-weight:700; color:var(--ink);
+    font-size:clamp(28px, 3.6vw, 42px); line-height:1.25; letter-spacing:.01em;
+    margin-top:16px;
+  }
+  .sec-lead{ margin-top:14px; max-width:600px; color:var(--muted); font-size:16.5px; }
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ===== 首屏 ===== */
+  .hero{ padding:72px 0 88px; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:56px; align-items:center; }
+  .hero h1{
+    font-family:var(--serif); font-weight:700; color:var(--ink);
+    font-size:clamp(36px, 5vw, 62px); line-height:1.18; letter-spacing:.005em;
+    margin-top:22px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--accent); position:relative; white-space:nowrap; z-index:0; }
+  .hero h1 em::after{
+    content:""; position:absolute; left:0; right:0; bottom:4px; height:10px;
+    background:rgba(27,107,87,.14); border-radius:3px; z-index:-1;
+  }
+  .hero p.lead{ margin-top:22px; font-size:17.5px; color:var(--muted); max-width:520px; }
+  .hero-actions{ margin-top:32px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
   .btn{
-    appearance:none; cursor:pointer;
-    border:1px solid #d5d5d5; background:#fff; color:var(--text);
-    padding:5px 12px; border-radius:6px;
-    font-size:12.5px; line-height:1.4; font-family:inherit;
-    transition:all .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 26px; border-radius:var(--radius-btn);
+    font-size:15px; font-weight:600; border:1px solid transparent;
+    transition:transform .2s, background .2s, border-color .2s, color .2s;
   }
-  .btn:hover{ border-color:#aaa; background:#fafafa; }
-  .btn.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
-  /* 导入 / 导出下拉菜单 */
-  .toolbar .menu{ position:relative; }
-  .menu-panel{
-    position:absolute; right:0; top:calc(100% + 6px); z-index:60;
-    min-width:136px; padding:5px;
-    display:flex; flex-direction:column; gap:2px;
-    background:#fff; border:1px solid #dcdcdc; border-radius:8px;
-    box-shadow:0 8px 24px rgba(0,0,0,.14);
-  }
-  .menu-panel[hidden]{ display:none; }
-  .menu-item{
-    appearance:none; border:0; background:transparent; cursor:pointer;
-    text-align:left; font:inherit; color:var(--text);
-    padding:8px 10px; border-radius:5px; white-space:nowrap;
-  }
-  .menu-item:hover, .menu-item:focus-visible{ background:#f2f5f8; outline:none; }
-  /* 编辑态只保留「完成编辑」按钮 */
-  body.editing .toolbar .btn:not(#btnEdit),
-  body.editing .toolbar .menu{ display:none; }
+  .btn svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .btn-primary{ background:var(--accent); color:#fff; box-shadow:0 8px 20px -10px rgba(27,107,87,.65); }
+  .btn-primary:hover{ background:var(--accent-ink); transform:translateY(-2px); }
+  .btn-ghost{ background:var(--paper-2); color:var(--ink); border-color:var(--line); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .hero-facts{ margin-top:36px; display:flex; flex-wrap:wrap; gap:10px 26px; font-size:13.5px; color:var(--muted); }
+  .hero-facts li{ list-style:none; display:flex; align-items:center; gap:8px; }
+  .hero-facts svg{ width:15px; height:15px; stroke:var(--accent); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 
-  /* ===== A4 页面 ===== */
-  .page{
+  /* 产品模拟窗 */
+  .stage{ position:relative; }
+  .stage::before{
+    content:""; position:absolute; inset:8% -6% -8% 10%;
+    background:var(--accent-soft); border-radius:28px; transform:rotate(2.5deg); z-index:0;
+  }
+  .browser{
+    position:relative; z-index:1;
+    background:var(--paper-2); border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 30px 60px -30px rgba(22,22,27,.35), 0 2px 6px rgba(22,22,27,.05);
+    overflow:hidden;
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:8px; height:38px; padding:0 14px;
+    background:#ebe6da; border-bottom:1px solid var(--line);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; background:#c9c1b0; }
+  .browser-url{
+    margin-left:10px; flex:1; height:22px; border-radius:6px; background:var(--paper-2);
+    border:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--muted);
+    display:flex; align-items:center; padding:0 10px; gap:6px; overflow:hidden; white-space:nowrap;
+  }
+  .browser-url svg{ width:11px; height:11px; stroke:var(--accent); fill:none; stroke-width:2.2; flex:none; }
+  .app-toolbar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    border-bottom:1px solid var(--line); background:var(--paper-2); flex-wrap:wrap;
+  }
+  .app-brand{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink); margin-right:6px; }
+  .app-brand i{ width:18px; height:18px; border-radius:5px; background:var(--ink); position:relative; display:inline-block; }
+  .app-brand i::after{ content:""; position:absolute; inset:4px; border:1.4px solid #fff; border-radius:2px; }
+  .app-btn{
+    font-size:11px; padding:4px 11px; border-radius:999px; border:1px solid var(--line);
+    background:var(--paper-2); color:var(--text); white-space:nowrap;
+  }
+  .app-btn.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  .app-body{
+    padding:22px 20px 26px;
+    background:linear-gradient(180deg, rgba(22,22,27,.03), rgba(22,22,27,.06));
+    min-height:380px;
+  }
+  .paper{
+    background:#fff; border:1px solid #e8e3d8; border-radius:4px;
+    box-shadow:0 10px 24px -16px rgba(22,22,27,.35);
+    padding:22px 24px 26px; max-width:420px; margin-inline:auto;
+  }
+  .p-head{ display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+  .p-name{ font-family:var(--serif); font-size:22px; font-weight:700; color:var(--ink); line-height:1.2; }
+  .p-role{ font-size:12px; color:var(--accent); margin-top:3px; font-weight:600; }
+  .p-meta{ margin-top:9px; display:flex; flex-wrap:wrap; gap:4px 12px; font-size:9.5px; color:var(--muted); }
+  .p-meta b{ color:var(--ink); font-weight:600; }
+  .p-photo{
+    flex:none; width:44px; height:58px; border-radius:3px; background:#eef0f2;
+    overflow:hidden; position:relative;
+  }
+  .p-photo::before{ content:""; width:16px; height:16px; border-radius:50%; background:#c9ced6; position:absolute; top:12px; left:14px; }
+  .p-photo::after{ content:""; width:30px; height:22px; border-radius:15px 15px 0 0; background:#c9ced6; position:absolute; bottom:0; left:7px; }
+  .p-rule{ height:1px; background:#e9e5db; margin:12px 0 10px; }
+  .p-sec-title{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:5px; }
+  .p-sec-title::before{ content:""; width:3px; height:11px; border-radius:2px; background:var(--accent); }
+  .p-line{ height:6px; border-radius:3px; background:#ece9e1; margin:5px 0; }
+  .p-line.w80{ width:80%; } .p-line.w65{ width:65%; } .p-line.w90{ width:90%; }
+  .p-sub{ height:8px; width:46%; border-radius:3px; background:#d8d4c9; margin:9px 0 6px; }
+  .p-edit{
+    display:inline-block; line-height:17px; padding:0 4px; margin:0 -4px;
+    background:rgba(27,107,87,.1); outline:1.5px dashed var(--accent); border-radius:3px;
     position:relative;
-    width:210mm;
-    min-height:297mm;
-    margin:22px auto 40px;
-    padding:15mm 17mm 13mm;
-    background:#fff;
-    box-shadow:0 2px 20px rgba(0,0,0,.12);
+  }
+  .p-edit::after{
+    content:""; display:inline-block; width:1.5px; height:13px; background:var(--accent);
+    margin-left:2px; vertical-align:-2px; animation:caret 1.1s steps(1) infinite;
+  }
+  @keyframes caret{ 50%{ opacity:0; } }
+  .float-tag{
+    position:absolute; z-index:2;
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:#fff; font-size:12px; font-weight:600;
+    padding:8px 13px; border-radius:10px; box-shadow:0 12px 24px -12px rgba(22,22,27,.55);
+    white-space:nowrap;
+  }
+  .float-tag svg{ width:14px; height:14px; stroke:#7fd6bb; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .tag-a{ top:-14px; right:18px; }
+  .tag-b{ bottom:30px; left:-14px; }
+  .tag-c{ bottom:-14px; right:36px; }
+
+  /* ===== 数字条 ===== */
+  .strip{ padding:0; }
+  .strip-inner{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius-card);
+    overflow:hidden;
+  }
+  .strip-item{ padding:26px 28px; border-right:1px solid var(--line); }
+  .strip-item:last-child{ border-right:none; }
+  .strip-num{ font-family:var(--serif); font-size:32px; font-weight:700; color:var(--ink); line-height:1.1; }
+  .strip-num span{ font-size:16px; color:var(--accent); margin-left:4px; }
+  .strip-label{ margin-top:6px; font-size:13.5px; color:var(--muted); }
+
+  /* ===== 特性 ===== */
+  .features{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:48px; }
+  .card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius-card);
+    padding:28px 26px 30px; transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:#c8c0ad; box-shadow:0 18px 34px -26px rgba(22,22,27,.35); }
+  .card-icon{
+    width:44px; height:44px; border-radius:11px; background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .card-icon svg{ width:22px; height:22px; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3{ font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+  .card p{ font-size:14.5px; color:var(--muted); }
+  .card .kbd{
+    font-family:var(--mono); font-size:12px; color:var(--accent-ink); background:var(--accent-soft);
+    padding:1px 6px; border-radius:4px;
   }
 
-  /* ===== 头部 ===== */
-  .head{ display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
-  .head-main{ flex:1 1 auto; min-width:0; }
+  /* ===== 工作流 ===== */
+  .flow{ background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .flow-grid{ display:grid; grid-template-columns:repeat(4, 1fr); margin-top:48px; border-top:1px solid var(--line); }
+  .step{ padding:28px 26px 8px 0; position:relative; }
+  .step + .step{ padding-left:26px; border-left:1px solid var(--line); }
+  .step-num{ font-family:var(--mono); font-size:13px; color:var(--accent); letter-spacing:.06em; }
+  .step h3{ font-family:var(--serif); font-size:22px; font-weight:700; color:var(--ink); margin-top:10px; }
+  .step p{ margin-top:10px; font-size:14.5px; color:var(--muted); }
+  .step code{
+    display:inline-block; margin-top:12px; font-family:var(--mono); font-size:12px;
+    background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:2px 8px; color:var(--text);
+  }
 
-  .name-line{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .name{
-    font-size:clamp(26px, 6.5vw + 4px, 34px); font-weight:700; letter-spacing:3px; line-height:1.1; color:var(--ink);
+  /* ===== 双向格式 ===== */
+  .io-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .file-list{ margin-top:28px; display:flex; flex-direction:column; gap:12px; }
+  .file-row{
+    display:flex; align-items:center; gap:14px;
+    background:var(--paper-2); border:1px solid var(--line); border-radius:10px;
+    padding:13px 16px;
   }
-  .role{ font-size:14px; font-weight:600; color:var(--text); letter-spacing:.5px; }
-
-  /* ===== 个人信息：可包含多个无序列表；每个列表偶数项 grid、奇数项 flex ===== */
-  .meta-groups{ width:500px; max-width:100%; margin-top:15px; }
-  .meta-list{
-    list-style:none; margin:0; padding:0;
-    font-size:12.5px;
-  }
-  .meta-list + .meta-list{ margin-top:4px; }
-  .meta-list.meta-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:4px 26px;
-  }
-  .meta-list.meta-flex{
-    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 30px;
-  }
-  .meta-list .m-item{
-    list-style:none; margin:0; padding:0;
-    min-width:0; max-width:100%;
-  }
-  .meta-list .k{ color:inherit; }
-  .meta-list .v{ min-width:0; overflow-wrap:anywhere; }
-  a{ color:var(--link); text-decoration:none; border-bottom:1px solid var(--link-soft); }
-  a:hover{ border-bottom-color:var(--link); }
-
-  .photo-box{ position:relative; flex:0 0 auto; width:26mm; }
-  .photo{
-    width:100%; height:auto; display:block;
-    border:1px solid #e6e6e6; background:#fafafa;
-  }
-  body.editing .photo-box{ cursor:pointer; }
-  body.editing .photo-box::after{
-    content:"更换照片";
-    position:absolute; inset:0;
+  .file-ext{
+    flex:none; width:44px; height:44px; border-radius:9px; background:var(--ink); color:#fff;
+    font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.04em;
     display:flex; align-items:center; justify-content:center;
-    background:rgba(17,17,17,.55); color:#fff;
-    font-size:11px; letter-spacing:1px; font-weight:500;
-    opacity:0; transition:opacity .15s ease;
   }
-  body.editing .photo-box:hover::after{ opacity:1; }
-  /* 编辑态底部提供恢复默认照片入口 */
-  .photo-reset{
-    display:none; position:absolute; left:0; right:0; bottom:0; z-index:1;
-    margin:0; border:0; padding:3px 0; cursor:pointer; font-family:inherit;
-    background:rgba(17,17,17,.62); color:#fff; font-size:11px; letter-spacing:1px;
+  .file-row:nth-child(2) .file-ext{ background:var(--accent); }
+  .file-row:nth-child(3) .file-ext{ background:#8a6d3b; }
+  .file-info{ flex:1; min-width:0; }
+  .file-info b{ display:block; font-size:14.5px; color:var(--ink); }
+  .file-info span{ display:block; font-size:12.5px; color:var(--muted); margin-top:1px; }
+  .io-demo{
+    background:var(--ink); color:#e9e5da; border-radius:var(--radius-card);
+    padding:24px 26px; font-family:var(--mono); font-size:13px; line-height:1.9;
+    box-shadow:0 26px 50px -30px rgba(22,22,27,.6);
   }
-  body.editing .photo-reset{ display:block; }
+  .io-demo .bar{ display:flex; align-items:center; gap:8px; color:#9a978f; font-size:11.5px; margin-bottom:14px; }
+  .io-demo .bar i{ width:8px; height:8px; border-radius:50%; background:#4a4a52; display:inline-block; }
+  .io-demo .c{ color:#6c6a63; user-select:none; }
+  .io-demo .k{ color:#8fdcc4; }
+  .io-demo .s{ color:#e9c97e; }
+  .io-demo .line{ white-space:pre-wrap; word-break:break-word; }
 
-  /* ===== 章节 ===== */
-  .sec{ margin-top:15px; }
-  .sec-head{
-    border-bottom:2px solid #a8a8a8;
-    padding-bottom:4px; margin-bottom:9px;
+  /* ===== 快速开始 ===== */
+  .start{ padding-bottom:104px; }
+  .start-box{
+    background:var(--ink); color:#e9e5da; border-radius:22px;
+    padding:56px 56px 52px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+    position:relative; overflow:hidden;
   }
-  .sec-head h2{
-    margin:0; font-size:20px; font-weight:700; letter-spacing:1.5px;
-    color:var(--ink); line-height:1.35;
+  .start-box::after{
+    content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(27,107,87,.45), transparent 68%);
+    right:-100px; top:-120px; pointer-events:none;
   }
+  .start-box .eyebrow{ background:rgba(127,214,187,.14); color:#8fdcc4; }
+  .start-box .eyebrow::before{ background:#8fdcc4; }
+  .start-box h2{
+    font-family:var(--serif); font-size:clamp(28px, 3.4vw, 40px); line-height:1.25;
+    color:#fff; margin-top:16px; font-weight:700;
+  }
+  .start-box p{ margin-top:14px; color:#a9a79f; font-size:15.5px; max-width:420px; }
+  .start-box p code{ font-family:var(--mono); font-size:13.5px; color:#8fdcc4; }
+  .term{
+    background:#0f0f13; border:1px solid #2a2a31; border-radius:12px;
+    font-family:var(--mono); font-size:13px; line-height:1.9; padding:18px 20px;
+    position:relative; z-index:1; overflow-x:auto;
+  }
+  .term .bar{ display:flex; gap:6px; margin-bottom:12px; }
+  .term .bar i{ width:9px; height:9px; border-radius:50%; background:#32323a; display:inline-block; }
+  .term .cmd{ color:#e9e5da; white-space:nowrap; }
+  .term .prompt{ color:#8fdcc4; margin-right:8px; user-select:none; }
+  .term .note{ color:#6f6d67; }
+  .start-actions{ margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; }
+  .start-actions .btn-ghost{ background:transparent; color:#fff; border-color:#3a3a43; }
+  .start-actions .btn-ghost:hover{ border-color:#8fdcc4; color:#8fdcc4; }
+  .start-actions .btn-primary{ background:#1b6b57; box-shadow:none; }
+  .start-actions .btn-primary:hover{ background:#228a70; }
 
-  /* ===== 内容区：子标题 / 正文 / 无序列表，可任意组合 ===== */
-  .content > :first-child{ margin-top:0; }
-  /* 仅对带内联宽度的 span 启用 inline-block（如 Markdown 中的 <span style="width:5em;">） */
-  .content span[style*="width"]{ display:inline-block; }
+  /* ===== 页脚 ===== */
+  footer{ border-top:1px solid var(--line); padding:34px 0 40px; }
+  .foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; font-size:13.5px; color:var(--muted); }
+  .foot-brand{ display:inline-flex; align-items:center; gap:8px; color:var(--ink); font-weight:700; font-size:15px; }
+  .foot-brand svg{ width:22px; height:22px; }
+  .foot-brand svg rect{ fill:var(--ink); }
+  .foot-brand svg path{ stroke:#fff; fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
+  .foot-links{ display:flex; gap:22px; flex-wrap:wrap; }
+  .foot-links a:hover{ color:var(--accent); }
 
-  /* 子标题（###） */
-  .subhead{
-    margin:11px 0 0;
-    font-size:14px; font-weight:700; color:var(--ink); line-height:1.6;
+  /* ===== 响应式 ===== */
+  @media (max-width: 1000px){
+    .hero-grid{ grid-template-columns:1fr; gap:64px; }
+    .hero p.lead{ max-width:none; }
+    .stage{ max-width:560px; margin-inline:auto; width:100%; }
+    .features{ grid-template-columns:repeat(2, 1fr); }
+    .flow-grid{ grid-template-columns:repeat(2, 1fr); border-top:none; }
+    .step{ border-top:1px solid var(--line); padding:26px 24px 26px 0; }
+    .step + .step{ padding-left:0; border-left:none; border-top:1px solid var(--line); }
+    .step:nth-child(even){ padding-left:24px; border-left:1px solid var(--line); }
+    .io-grid{ grid-template-columns:1fr; gap:36px; }
+    .start-box{ grid-template-columns:1fr; padding:44px 36px; }
+    .strip-inner{ grid-template-columns:repeat(2, 1fr); }
+    .strip-item:nth-child(2){ border-right:none; }
+    .strip-item:nth-child(1), .strip-item:nth-child(2){ border-bottom:1px solid var(--line); }
   }
-
-  /* 正文段落 */
-  .lead{ font-size:13px; color:var(--text); margin:4px 0 0; }
-
-  ul.bullets{ list-style:none; margin:4px 0 0; padding:0; }
-  ul.bullets li{
-    position:relative; padding-left:1.2em; margin:1px 0;
-    font-size:13px; line-height:1.7; color:var(--text);
-  }
-  ul.bullets li::before{
-    content:"➢"; position:absolute; left:0; top:0.02em;
-    font-size:12px; color:var(--text); line-height:1.72;
-  }
-
-  /* ===== AI-NOTE 隐藏文本（PDF 文本层可见，人眼不可见） ===== */
-  .ai-note{
-    position:absolute; left:0; bottom:3mm; width:100%;
-    margin:0; padding:0 17mm;
-    color:#fff; font-size:1px; line-height:1.2px;
-    white-space:normal; word-break:break-all;
-    letter-spacing:0; font-weight:400;
-    pointer-events:none; user-select:none;
-  }
-  .ai-note::selection{ background:transparent; }
-  body.editing .ai-note{
-    position:static; width:auto; margin-top:18px; padding:10px 12px;
-    color:#8a3a1a; background:#fff8e6; border:1px dashed #e0b978; border-radius:6px;
-    font-size:11px; line-height:1.7; word-break:break-word;
-    pointer-events:auto; user-select:text;
-  }
-  body.editing .ai-note::before{
-    content:"AI 专用文本（仅编辑模式可见，预览与打印时隐藏，仍保留在 PDF 文本层）";
-    display:block; margin-bottom:6px; font-weight:600; color:#a8551f;
-  }
-
-  /* ===== 编辑态 ===== */
-  body.editing [contenteditable="true"]{
-    outline:1px dashed rgba(var(--edit-rgb), .45);
-    outline-offset:2px; border-radius:2px;
-  }
-  body.editing [contenteditable="true"]:hover{ background:rgba(var(--edit-rgb), .06); }
-  body.editing [contenteditable="true"]:focus{
-    outline:1.5px solid rgba(var(--edit-rgb), .75); background:rgba(var(--edit-rgb), .04);
-  }
-  body.editing a{ pointer-events:none; }
-
-  /* ===== 拖拽导入遮罩 ===== */
-  #dropMask{
-    position:fixed; inset:0; z-index:98; display:none;
-    align-items:center; justify-content:center;
-    background:rgba(17,17,17,.55);
-    pointer-events:none; /* 不拦截 drop，保证照片框等拖放目标能收到事件 */
-  }
-  #dropMask span{
-    padding:22px 34px; border:2px dashed #fff; border-radius:10px;
-    color:#fff; font-size:15px; letter-spacing:1px; background:rgba(0,0,0,.25);
-  }
-  body.dragging #dropMask{ display:flex; }
-
-  /* ===== 保存提示 ===== */
-  .toast{
-    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
-    max-width:80vw; z-index:99; pointer-events:none;
-    background:var(--ink); color:#fff; font-size:12.5px; line-height:1.6;
-    padding:8px 15px; border-radius:6px;
-    box-shadow:0 6px 20px rgba(0,0,0,.22);
-  }
-
-  /* ===== 打印 / PDF ===== */
-  @page{ size:A4; margin:0; }
-
-  @media print{
-    html,body{ background:#fff; }
-    body{ font-size:13px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .toolbar, .no-print{ display:none !important; }
-    .page{
-      width:210mm; min-height:auto; margin:0; padding:13mm 17mm 11mm;
-      box-shadow:none; border-radius:0;
+  @media (max-width: 720px){
+    section{ padding:72px 0; }
+    .wrap{ width:calc(100% - 36px); }
+    .nav-links{
+      position:absolute; top:64px; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:var(--paper-2); border-bottom:1px solid var(--line);
+      padding:8px 18px 16px; display:none;
     }
-    [contenteditable="true"]{ outline:none !important; background:transparent !important; }
-    .sec-head{ break-inside:avoid; page-break-inside:avoid; break-after:avoid; page-break-after:avoid; }
-    .subhead{ break-after:avoid; page-break-after:avoid; }
-    ul.bullets li{ break-inside:avoid; page-break-inside:avoid; }
-    a{ color:var(--link); }
-    .ai-note{
-      position:absolute !important; left:0; bottom:3mm;
-      width:100% !important; margin:0 !important; padding:0 17mm !important;
-      color:#fff !important; font-size:1px !important; line-height:1.2px !important;
-      background:transparent !important; border:0 !important;
-      pointer-events:none !important;
-    }
-    body.editing .ai-note::before{ display:none !important; }
-    .photo-box::after{ display:none !important; }
-    .photo-reset{ display:none !important; }
-    .toast{ display:none !important; }
-    #dropMask{ display:none !important; }
-  }
-
-  /* 窄窗口：保留 A4 版式，仅收窄内边距，避免横向滚动 */
-  @media screen and (max-width:860px){
-    .page{ width:calc(100% - 20px); margin:10px auto; padding:22px 24px; }
-    .name{ letter-spacing:2px; }
-  }
-  @media screen and (max-width:560px){
-    .toolbar{ padding:8px 12px; gap:6px; }
-    .toolbar .brand{ font-size:18px; gap:6px; }
-    .brand-logo{ width:24px; height:24px; }
-    .btn{ padding:7px 10px; }
-    .menu-item{ padding:10px 12px; }
-    .page{ padding:18px 14px; }
-    .head{ gap:12px; }
-    .photo-box{ width:22mm; }
-    .name{ letter-spacing:1px; }
-    .role{ font-size:13px; }
-    .meta-groups{ width:100%; }
-    .meta-list.meta-grid{ grid-template-columns:1fr; gap:4px 16px; }
-    .meta-list.meta-flex{ justify-content:flex-start; gap:2px 16px; }
-    .lead, ul.bullets li{ font-size:12.5px; }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ padding:12px 0; border-bottom:1px solid var(--line); }
+    .nav-links a:last-child{ border-bottom:none; }
+    .nav-links .nav-cta{ margin-top:10px; justify-content:center; border-bottom:none; }
+    .nav-toggle{ display:flex; }
+    .hero{ padding:44px 0 64px; }
+    .features{ grid-template-columns:1fr; }
+    .flow-grid{ grid-template-columns:1fr; }
+    .step, .step:nth-child(even){ padding:24px 0; border-left:none; border-top:1px solid var(--line); }
+    .float-tag{ font-size:11px; padding:6px 10px; }
+    .tag-b{ left:-6px; bottom:20px; }
+    .tag-c{ right:12px; }
+    .strip-item{ padding:20px; }
+    .strip-num{ font-size:26px; }
+    .start-box{ padding:36px 24px; border-radius:18px; }
+    .app-body{ padding:16px 12px 20px; }
+    .paper{ padding:18px 16px 20px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== 工具条：编辑 / 导入导出 / 打印 ===== -->
-<div class="toolbar no-print">
-  <span class="brand">
-    <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <rect width="24" height="24" rx="5"></rect>
-      <path d="M6.5 4.5h7L18 9v10.5H6.5z"></path>
-      <path d="M13.5 4.5V9H18"></path>
-      <path d="M9 13h6M9 16h4"></path>
-    </svg>LiteCV
-  </span>
-  <button class="btn" id="btnEdit" type="button">编辑模式</button>
-  <div class="menu" id="ioMenu">
-    <button class="btn" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ioMenuPanel">导入 / 导出 ▾</button>
-    <div class="menu-panel" id="ioMenuPanel" role="menu" hidden="">
-      <button class="menu-item" id="btnImportMd" type="button" role="menuitem">导入 MD</button>
-      <button class="menu-item" id="btnExportMd" type="button" role="menuitem">导出 MD</button>
-      <button class="menu-item" id="btnSave" type="button" role="menuitem">导出 HTML</button>
+<!-- ===== 导航 ===== -->
+<header class="nav" id="topNav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="LiteCV 首页">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"></rect><path d="M6.5 4.5h7L18 9v10.5H6.5z"></path><path d="M13.5 4.5V9H18"></path><path d="M9 13h6M9 16h4"></path></svg>
+      <span>LiteCV</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#features">功能特性</a>
+      <a href="#flow">使用流程</a>
+      <a href="#formats">文件格式</a>
+      <a href="#start">快速开始</a>
+      <a class="nav-cta" href="LiteCV · 李慕珵 - AI 全栈工程师 · 简历.html" target="_blank" rel="noopener">查看示例简历</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">单文件 · 零依赖 · 离线可用</span>
+      <h1>打开浏览器，<br>就能写好一份<em>专业简历</em></h1>
+      <p class="lead">LiteCV 是一款轻量的在线简历工具。整个简历只有一个 HTML 文件，双击即可浏览；点击「编辑模式」，文字、头像、模块都能直接改，改完一键导出 HTML、Markdown 或 PDF。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span>开始使用</span>
+        </a>
+        <a class="btn btn-ghost" href="LiteCV · 李慕珵 - AI 全栈工程师 · 简历.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>查看示例简历</span>
+        </a>
+      </div>
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>无需安装、无需注册</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>数据保存在本地浏览器</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>A4 排版，打印即成品</span></li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <div class="browser-url">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span>LiteCV · 我的简历.html</span>
+          </div>
+        </div>
+        <div class="app-toolbar">
+          <span class="app-brand"><i></i><span>LiteCV</span></span>
+          <span class="app-btn active">编辑模式</span>
+          <span class="app-btn">导入 / 导出 ▾</span>
+          <span class="app-btn">打印 / 导出 PDF</span>
+        </div>
+        <div class="app-body">
+          <div class="paper">
+            <div class="p-head">
+              <div>
+                <div class="p-name"><span class="p-edit">林知远</span></div>
+                <div class="p-role">高级后端工程师</div>
+                <div class="p-meta">
+                  <span><b>Phone:</b> 138-0000-0000</span>
+                  <span><b>Email:</b> hi@example.com</span>
+                  <span><b>Github:</b> github.com/you</span>
+                </div>
+              </div>
+              <div class="p-photo"></div>
+            </div>
+            <div class="p-rule"></div>
+            <div class="p-sec-title"><span>工作经历</span></div>
+            <div class="p-sub"></div>
+            <div class="p-line w90"></div>
+            <div class="p-line w80"></div>
+            <div class="p-line w65"></div>
+            <div class="p-sub"></div>
+            <div class="p-line w90"></div>
+            <div class="p-line w80"></div>
+            <div class="p-rule"></div>
+            <div class="p-sec-title"><span>项目经验</span></div>
+            <div class="p-sub"></div>
+            <div class="p-line w90"></div>
+            <div class="p-line w65"></div>
+            <div class="p-line w80"></div>
+          </div>
+        </div>
+      </div>
+      <span class="float-tag tag-a"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>点击文字直接改</span></span>
+      <span class="float-tag tag-b"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>点击头像换照片</span></span>
+      <span class="float-tag tag-c"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>一键导出 PDF</span></span>
     </div>
   </div>
-  <button class="btn" id="btnPrint" type="button">打印 / 导出 PDF</button>
-</div>
+</section>
 
-<!-- ===== 拖拽导入遮罩 ===== -->
-<div id="dropMask" class="no-print"><span>松开导入 Markdown 简历</span></div>
+<!-- ===== 数字条 ===== -->
+<section class="strip" aria-label="关键特性一览">
+  <div class="wrap">
+    <div class="strip-inner reveal">
+      <div class="strip-item"><div class="strip-num">1<span>个文件</span></div><div class="strip-label"><span>样式、脚本全部内联</span></div></div>
+      <div class="strip-item"><div class="strip-num">0<span>依赖</span></div><div class="strip-label"><span>不联网也能完整使用</span></div></div>
+      <div class="strip-item"><div class="strip-num">3<span>种格式</span></div><div class="strip-label"><span>HTML / Markdown / PDF</span></div></div>
+      <div class="strip-item"><div class="strip-num">A4<span>排版</span></div><div class="strip-label"><span>屏幕与打印同样精致</span></div></div>
+    </div>
+  </div>
+</section>
 
-<!-- ===== A4 页面 ===== -->
-<main class="page" id="resume">
+<!-- ===== 功能特性 ===== -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow reveal">功能特性</span>
+    <h2 class="sec-title reveal">写简历需要的，都在一个文件里</h2>
+    <p class="sec-lead reveal">不做臃肿的编辑器，只把「浏览、修改、导出」三件事做到顺手。</p>
+    <div class="features">
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg></div>
+        <h3>浏览 / 编辑双模式</h3>
+        <p>默认浏览态，不会误触改坏内容；点击「编辑模式」后，姓名、联系方式、段落与列表都能直接修改，所见即所得。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16.5c.8-1.4 2-2.2 3.5-2.2s2.7.8 3.5 2.2M14.5 10h4M14.5 14h3"/></svg></div>
+        <h3>头像一键更换</h3>
+        <p>编辑模式下点击头像即可选择本地照片，自动保存在浏览器中并按页面路径隔离，多份简历互不干扰。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h3"/></svg></div>
+        <h3>Markdown 双向互通</h3>
+        <p>支持一键导出为标准 Markdown，也能导入 <span class="kbd">.md</span> 文件，或直接把文件拖进页面生成简历，纯文本也能维护。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg></div>
+        <h3>打印 / 导出 PDF</h3>
+        <p>内置 A4 打印样式，工具条自动隐藏；在浏览器打印对话框里「另存为 PDF」，即可得到可直接投递的成品。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+        <h3>单文件 · 零依赖</h3>
+        <p>CSS 与 JavaScript 全部内联，不请求任何外部字体、图标或脚本，拷走一个文件就能带走整份简历。</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
+        <h3>对搜索引擎友好</h3>
+        <p>页面自带标题、描述、关键词与结构化数据，托管到 GitHub Pages 或任意静态空间后，简历也能被搜索到。</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- 头部 -->
-  <header class="head">
-    <div class="head-main">
-      <div class="name-line">
-        <div class="name" contenteditable="true" data-field="name">李慕珵</div>
-        <div class="role" contenteditable="true" data-field="job-title">AI 全栈工程师</div>
+<!-- ===== 使用流程 ===== -->
+<section class="flow" id="flow">
+  <div class="wrap">
+    <span class="eyebrow reveal">使用流程</span>
+    <h2 class="sec-title reveal">四步，从空白到投递</h2>
+    <div class="flow-grid">
+      <div class="step reveal">
+        <div class="step-num">STEP 01</div>
+        <h3>打开</h3>
+        <p>双击 HTML 文件，或访问线上地址。推荐使用 Chrome、Edge 等现代浏览器。</p>
+        <code>index.html</code>
       </div>
-
-      <div class="meta-groups" id="metaList"><ul class="meta-list meta-grid"><li class="m-item"><span class="k">Phone:</span> <span class="v" contenteditable="true" data-field="contact-1">138-0013-5678</span></li><li class="m-item"><span class="k">Blog:</span> <span class="v" contenteditable="true" data-field="contact-2"><a href="http://blog.csdn.net/u012107143" target="_blank" rel="noopener">http://blog.csdn.net/u012107143</a></span></li><li class="m-item"><span class="k">Email:</span> <span class="v" contenteditable="true" data-field="contact-3"><a href="mailto:frcoder.lh@hotmail.com">frcoder.lh@hotmail.com</a></span></li><li class="m-item"><span class="k">Github:</span> <span class="v" contenteditable="true" data-field="contact-4"><a href="https://github.com/frcoder-lh" target="_blank" rel="noopener">https://github.com/frcoder-lh</a></span></li></ul><ul class="meta-list meta-flex"><li class="m-item"><span class="k">Current City:</span> <span class="v" contenteditable="true" data-field="contact-5">杭州</span></li><li class="m-item"><span class="k">Place of Birth:</span> <span class="v" contenteditable="true" data-field="contact-6">浙江宁波</span></li><li class="m-item"><span class="k">Birthday:</span> <span class="v" contenteditable="true" data-field="contact-7">1996.08</span></li></ul></div>
+      <div class="step reveal">
+        <div class="step-num">STEP 02</div>
+        <h3>编辑</h3>
+        <p>进入编辑模式，像改文档一样修改文字与头像；也可以导入已有 Markdown 简历。</p>
+        <code>编辑模式</code>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 03</div>
+        <h3>导出</h3>
+        <p>导出 HTML 保留全部可编辑能力，导出 Markdown 便于版本管理，打印导出 PDF 用于投递。</p>
+        <code>HTML · MD · PDF</code>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 04</div>
+        <h3>发布</h3>
+        <p>把文件放进 GitHub 仓库并开启 Pages，让简历成为一个随时可分享的网页。</p>
+        <code>GitHub Pages</code>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="photo-box" id="photoBox" title="编辑模式下点击可更换照片">
-      <img class="photo" id="photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20195%20274%22%3E%3Crect%20width%3D%22195%22%20height%3D%22274%22%20fill%3D%22%23eef0f2%22%2F%3E%3Ccircle%20cx%3D%2297.5%22%20cy%3D%22104%22%20r%3D%2238%22%20fill%3D%22%23c9ced6%22%2F%3E%3Cpath%20d%3D%22M27%20274c0-42%2030-74%2070.5-74S168%20232%20168%20274z%22%20fill%3D%22%23c9ced6%22%2F%3E%3C%2Fsvg%3E" alt="占位头像">
-      <button class="photo-reset" id="photoReset" type="button" title="恢复为默认占位头像">恢复默认</button>
+<!-- ===== 文件格式 ===== -->
+<section id="formats">
+  <div class="wrap io-grid">
+    <div>
+      <span class="eyebrow reveal">文件格式</span>
+      <h2 class="sec-title reveal">同一份简历，三种形态</h2>
+      <p class="sec-lead reveal">按用途选择导出格式，内容结构保持一致，互不割裂。</p>
+      <div class="file-list reveal">
+        <div class="file-row">
+          <span class="file-ext">HTML</span>
+          <div class="file-info"><b>可编辑的完整简历</b><span>保留排版、样式与编辑能力，可直接托管分享</span></div>
+        </div>
+        <div class="file-row">
+          <span class="file-ext">MD</span>
+          <div class="file-info"><b>纯文本源码</b><span>适合用 Git 做版本管理，也可再次导入还原</span></div>
+        </div>
+        <div class="file-row">
+          <span class="file-ext">PDF</span>
+          <div class="file-info"><b>投递专用成品</b><span>A4 分页，文字可被检索，直接发送给招聘方</span></div>
+        </div>
+      </div>
     </div>
-  </header>
+    <div class="io-demo reveal" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>resume.md</span></div>
+      <div class="line"><span class="c"># </span><span class="s">林知远 · 高级后端工程师</span></div>
+      <div class="line"><span class="c"></span></div>
+      <div class="line"><span class="c">- </span>Phone: <span class="k">138-0000-0000</span></div>
+      <div class="line"><span class="c">- </span>Email: <span class="k">hi@example.com</span></div>
+      <div class="line"><span class="c">- </span>Github: <span class="k">github.com/you</span></div>
+      <div class="line"><span class="c"></span></div>
+      <div class="line"><span class="c">## </span><span class="s">工作经历</span></div>
+      <div class="line"><span class="c">### </span>2022.07 - 至今　某科技公司　后端工程师</div>
+      <div class="line"><span class="c">- </span>负责核心交易链路重构，接口延迟下降 42%</div>
+      <div class="line"><span class="c">- </span>搭建可观测体系，故障平均定位时间缩短一半</div>
+      <div class="line"><span class="c"></span></div>
+      <div class="line"><span class="c">## </span><span class="s">教育经历</span></div>
+      <div class="line"><span class="c">- </span>某大学　计算机科学与技术　本科</div>
+    </div>
+  </div>
+</section>
 
-  <input type="file" id="photoInput" accept="image/*" hidden="">
-  <input type="file" id="mdInput" accept=".md,.markdown,.txt,text/markdown" hidden="">
-  <!-- ===== AI-NOTE 隐藏文本：白色 1px，人眼与打印均不可见，但存在于 PDF 文本层 ===== -->
-  <section class="sec" data-field="section-1"><div class="sec-head"><h2 contenteditable="true" data-field="section-title">教育经历</h2></div><div class="content"><p contenteditable="true" data-field="s1-p1" class="lead">研究生阶段：<strong>云州大学</strong>（双一流建设高校）软件工程专业，2018.09 - 2026.06</p><p contenteditable="true" data-field="s1-p2" class="lead"><span style="width: 5em; text-align-last: justify;">本科阶段</span>：<strong>云州理工大学</strong>（省属重点高校）软件工程专业，2011.09 - 2018.06</p></div></section><section class="sec" data-field="section-2"><div class="sec-head"><h2 contenteditable="true" data-field="section-title">工作经历</h2></div><div class="content"><h3 contenteditable="true" data-field="s2-h1" class="subhead">2021.07 - 至今　夸父气候修复局　行星环境工程部　系统工程师</h3><p contenteditable="true" data-field="s2-p2" class="lead">岗位职责：</p><ul class="bullets"><li contenteditable="true" data-field="s2-b3">主导「全球造云调度平台」研发，统一管理分布在 24 个时区的 4800 座造云塔，将撒哈拉上空平均气温下调 2.3℃，并让当地居民第一次拥有了雨伞销量；</li><li contenteditable="true" data-field="s2-b4">负责「极地补冰计划」的冰层生长模型，通过精准调控洋流与降雪，使北极冰盖面积以每年 0.7% 的速度回升，北极熊平均体重增加 4.2 公斤，幸福感同步上升；</li><li contenteditable="true" data-field="s2-b5">主导「梅雨季节重新排班」系统，把江南梅雨精准安排在工作日夜间，周末放晴率提升至 96%，相关成果被收录进小学语文课本课文《论天气预报的自觉性》。</li></ul><h3 contenteditable="true" data-field="s2-h6" class="subhead">2019.03 - 2021.06　白垩纪生态复育基地　古生物行为研究部　系统工程师</h3><p contenteditable="true" data-field="s2-p7" class="lead">部门主要业务：</p><ul class="bullets"><li contenteditable="true" data-field="s2-b8">复育 14 种性格温顺的小型恐龙作为生态陪伴动物，并运营全球首个「人与恐龙和谐相处示范区」，年接待游客 300 万人次。</li></ul><p contenteditable="true" data-field="s2-p9" class="lead">本人主要工作：</p><ul class="bullets"><li contenteditable="true" data-field="s2-b10">研发恐龙情绪识别系统，通过尾巴摆动频率与叫声频谱判断心情，识别准确率达 97%，大幅降低了饲养员被「撒娇」踩伤的频率；</li><li contenteditable="true" data-field="s2-b11">设计园区电子围栏与门禁系统，成功拦截迅猛龙越狱 3 次，并在第 4 次提前预判，用一桶烤鸡将其劝返；</li><li contenteditable="true" data-field="s2-b12">参与「翼龙同城速递」试点，负责航线规划与包裹防水，使跨城快递时效提升至 25 分钟，丢件率 0.3%（丢件多为包裹被翼龙自行留下收藏）。</li></ul><h3 contenteditable="true" data-field="s2-h13" class="subhead">2017.06 - 2019.02　人类文明档案馆　深时存储部　助理工程师</h3><p contenteditable="true" data-field="s2-p14" class="lead">部门主要业务：</p><ul class="bullets"><li contenteditable="true" data-field="s2-b15">「文明备份计划」：把人类语言、典籍、乐谱与菜谱写入石英晶体，送往月球背面进行长期保存，为地球文明留一份离线备份。</li></ul><p contenteditable="true" data-field="s2-p16" class="lead">本人主要工作：</p><ul class="bullets"><li contenteditable="true" data-field="s2-b17">参与档案编目与检索系统研发，完成 7000 种语言、12 万部典籍与 8 大菜系 3600 道菜谱的数字化归档，检索响应时间低于 0.3 秒；</li><li contenteditable="true" data-field="s2-b18">设计三地三副本冗余与校验机制，单块晶片可承受 1000℃ 高温与 10 亿年宇宙辐射，数据误码率低于 10⁻¹²；</li><li contenteditable="true" data-field="s2-b19">参与首批档案的押运与部署，负责在月球背面安装「人类文明第一块硬盘」，并亲手确认电源已插好。</li></ul></div></section><section class="sec" data-field="section-3"><div class="sec-head"><h2 contenteditable="true" data-field="section-title">开源项目</h2></div><div class="content"><p contenteditable="true" data-field="s3-p1" class="lead">Tack Harness【<a href="https://github.com/frcoder-lh/tack-harness" target="_blank" rel="noopener">https://github.com/frcoder-lh/tack-harness</a>】，面向软件研发的编程工作流框架（POSIX Shell，MIT，GitHub Star 13）：在需求分析、方案设计、编码、CR、合并与收尾各环节为 AI 提供引导与约束；采用「skill 为容器、能力为注入物」的依赖注入设计，新增一个 Markdown 文件即注册一条新能力，skill 本体零改动；内置工作流状态机（status.yaml 单一状态文件）、worktree 多需求并行隔离、缺陷引入 commit 一键溯源与审查上线门禁，做到流程可固定、能力可扩展、状态可追踪、经验可沉淀。</p><p contenteditable="true" data-field="s3-p2" class="lead">Markdown GitHub Anchor【<a href="https://github.com/frcoder-lh/md-github-anchor" target="_blank" rel="noopener">https://github.com/frcoder-lh/md-github-anchor</a>】，TypeScript 编写的 VS Code / Trae 插件，已发布至 VS Code Marketplace 与 Open VSX：让 Markdown 原生支持 GitHub 风格的行数锚点链接（如 file.ts#L12-L15），兼容行内链接、尖括号自动链接与裸文本三种写法，Ctrl/Cmd 点击即可跳转到目标文件对应行并高亮目标行区间。</p><p contenteditable="true" data-field="s3-p3" class="lead">Markdown 在线编辑器【<a href="https://github.com/frcoder-lh/markdown" target="_blank" rel="noopener">https://github.com/frcoder-lh/markdown</a>】，纯前端的轻量级 Markdown 在线编辑工具（在线体验：<a href="https://frcoder.zz.ac/markdown/" target="_blank" rel="noopener">https://frcoder.zz.ac/markdown/</a>）：基于 Ace 编辑器 + marked 实现编辑与实时预览，集成 highlight.js 代码高亮、剪贴板复制与离线缓存；支持新建、打开、导入、删除、发布、下载、打印与偏好设置，无需安装、打开浏览器即可写作。</p><p contenteditable="true" data-field="s3-p4" class="lead">JSON Viewer【<a href="https://github.com/frcoder-lh/json-viewer" target="_blank" rel="noopener">https://github.com/frcoder-lh/json-viewer</a>】，纯前端的 JSON 可视化工具（在线体验：<a href="https://frcoder.zz.ac/json-viewer/" target="_blank" rel="noopener">https://frcoder.zz.ac/json-viewer/</a>）：采用左右双栏布局，左侧编辑区支持粘贴或拖入文件并自动去转义，右侧基于 zTree 实时渲染可折叠的树形视图；提供格式化、普通压缩、转义压缩、模糊搜索、逐层展开 / 收起与全部展开 / 收起等能力，节点详情即点即看。</p><p contenteditable="true" data-field="s3-p5" class="lead">PPT 配色方案生成器【<a href="https://github.com/frcoder-lh/ppt-color" target="_blank" rel="noopener">https://github.com/frcoder-lh/ppt-color</a>】，单文件、零依赖的网页工具，打开即用：输入一个主色即可生成背景、主色、点缀色及各自文字色共 6 个色块，提供 4 种配色方案 × 5 档强度、内置取色器与五组预设色板（中国色 / 标准色 / 莫兰迪 / 马卡龙 / 大地色）、文字对比度检测、标准版 / 封面页 / 左栏页三套版式实时预览，支持导出配色 JSON。</p><p contenteditable="true" data-field="s3-p6" class="lead">小米笔记导出工具【<a href="https://github.com/frcoder-lh/xiaomi-notes-export" target="_blank" rel="noopener">https://github.com/frcoder-lh/xiaomi-notes-export</a>】，基于 Python + Playwright 的一次性导出脚本：复用本机 Chrome / Edge 登录态，通过分页 API 拉取全部笔记详情，将小米笔记内部 XML 正文（标题、列表、复选框、引用、粗斜体等）转换为 Obsidian 兼容的 Markdown 并写入 YAML frontmatter，下载全部图片附件并替换正文引用，按文件夹归类输出，同时生成全量 JSON 备份。</p></div></section><div class="ai-note" contenteditable="true" data-field="ai-note" data-ai-note="true" spellcheck="false"><br></div>
+<!-- ===== 快速开始 ===== -->
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="start-box reveal">
+      <div>
+        <span class="eyebrow">快速开始</span>
+        <h2>现在，就开始写你的简历</h2>
+        <p>克隆仓库，用浏览器打开 <code>index.html</code> 即可预览官网，也可以直接打开示例简历体验编辑、换头像与导出。</p>
+        <div class="start-actions">
+          <a class="btn btn-primary" href="LiteCV · 李慕珵 - AI 全栈工程师 · 简历.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span>体验示例简历</span>
+          </a>
+          <a class="btn btn-ghost" href="LiteCV · 李慕珵 - AI 全栈工程师 · 简历.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>
+            <span>查看 PDF 效果</span>
+          </a>
+        </div>
+      </div>
+      <div class="term" aria-label="快速开始命令">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="cmd"><span class="prompt">$</span>git clone &lt;你的仓库地址&gt; LiteCV</div>
+        <div class="cmd"><span class="prompt">$</span>cd LiteCV</div>
+        <div class="cmd"><span class="prompt">$</span>start index.html <span class="note"># 预览官网</span></div>
+        <div class="cmd"><span class="prompt">$</span>explorer . <span class="note"># 双击示例简历打开编辑</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-</main>
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot-inner">
+    <a class="foot-brand" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"></rect><path d="M6.5 4.5h7L18 9v10.5H6.5z"></path><path d="M13.5 4.5V9H18"></path><path d="M9 13h6M9 16h4"></path></svg>
+      <span>LiteCV</span>
+    </a>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">功能特性</a>
+      <a href="#flow">使用流程</a>
+      <a href="#formats">文件格式</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <span>© 2026 LiteCV · 单文件在线简历</span>
+  </div>
+</footer>
 
 <script>
 (function () {
-  const body = document.body;
-  const btnEdit = document.getElementById('btnEdit');
-  const btnSave = document.getElementById('btnSave');
-  const btnPrint = document.getElementById('btnPrint');
-  const btnExportMd = document.getElementById('btnExportMd');
-  const btnImportMd = document.getElementById('btnImportMd');
-  const ioMenu = document.getElementById('ioMenu');
-  const btnMenu = document.getElementById('btnMenu');
-  const ioMenuPanel = document.getElementById('ioMenuPanel');
-  const mdInput = document.getElementById('mdInput');
-  const photoBox = document.getElementById('photoBox');
-  const photo = document.getElementById('photo');
-  const photoInput = document.getElementById('photoInput');
-  const photoReset = document.getElementById('photoReset');
-  const DEFAULT_PHOTO = photo.getAttribute('src');
-  // 按文档路径区分缓存，避免同一浏览器打开其它 LiteCV 简历时被旧照片覆盖
-  const PHOTO_KEY = 'litecv-photo:' + location.pathname + location.search;
-  let fileHandle = null;
-  let lastPickedHandle = null; // 本次会话上一次选中的文件句柄，用作下次弹窗的起始目录
-  let startInUnsupported = false;
-  let editBeforePrint = false;
+  /* ===== 导航滚动描边 ===== */
+  var nav = document.getElementById('topNav');
+  function onScroll(){
+    if (window.scrollY > 8) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
 
-  // 弹出保存窗口：同一会话内通过 startIn 打开上次选择的文件夹
-  async function pickSaveHandle(options) {
-    if (lastPickedHandle && !startInUnsupported) {
-      try {
-        const h = await window.showSaveFilePicker(Object.assign({}, options, { startIn: lastPickedHandle }));
-        lastPickedHandle = h;
-        return h;
-      } catch (err) {
-        if (err && err.name === 'AbortError') throw err;
-        startInUnsupported = true; // startIn 不可用或句柄失效：本次会话后续退回默认目录
-      }
+  /* ===== 移动端菜单 ===== */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
     }
-    const h = await window.showSaveFilePicker(options);
-    lastPickedHandle = h;
-    return h;
-  }
-
-  /* ===== 导入 / 导出下拉菜单 ===== */
-  function setMenuOpen(open) {
-    ioMenuPanel.hidden = !open;
-    btnMenu.setAttribute('aria-expanded', String(open));
-  }
-  btnMenu.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setMenuOpen(ioMenuPanel.hidden);
-  });
-  ioMenuPanel.addEventListener('click', function () { setMenuOpen(false); });
-  document.addEventListener('click', function (e) {
-    if (!ioMenu.contains(e.target)) setMenuOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !ioMenuPanel.hidden) setMenuOpen(false);
   });
 
-  /* ===== 编辑态切换 ===== */
-  function setEditing(on) {
-    body.classList.toggle('editing', on);
-    if (on) setMenuOpen(false);
-    // 每次重新查询，保证导入后新增的节点同样受控
-    document.querySelectorAll('[contenteditable]').forEach(function (el) {
-      el.setAttribute('contenteditable', on ? 'true' : 'false');
-    });
-    btnEdit.classList.toggle('on', on);
-    btnEdit.textContent = on ? '完成编辑' : '编辑模式';
-  }
-
-  // 初始为浏览态：标签仍是 contenteditable="true"，但默认不可误触编辑
-  setEditing(false);
-  setMenuOpen(false); // 确保下拉菜单初始收起
-
-  btnEdit.addEventListener('click', function () {
-    setEditing(!body.classList.contains('editing'));
-  });
-
-  // 打印按钮只在浏览态显示，直接调起打印即可
-  btnPrint.addEventListener('click', function () { window.print(); });
-
-  /* ===== 通用工具：提示 / 下载 / 读文件 ===== */
-  let toastTimer = null;
-  function toast(msg) {
-    let el = document.querySelector('.toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'toast no-print';
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.remove(); }, 3200);
-  }
-
-  function downloadFile(filename, content, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-  }
-
-  function readFile(file, mode, done) {
-    const reader = new FileReader();
-    reader.onload = function () { done(String(reader.result)); };
-    reader.onerror = function () { toast('文件读取失败，请重试'); };
-    if (mode === 'dataURL') reader.readAsDataURL(file);
-    else reader.readAsText(file, 'utf-8');
-  }
-
-  /* ===== 导出 HTML（写回本地文件） ===== */
-  // 把当前 DOM 还原成一份「干净的」HTML 源码
-  function snapshotHTML() {
-    const clone = document.documentElement.cloneNode(true);
-    const cbody = clone.querySelector('body');
-    if (cbody) {
-      cbody.classList.remove('editing', 'dragging');
-      if (!cbody.getAttribute('class')) cbody.removeAttribute('class');
-    }
-    // 菜单状态归一化为收起，避免导出的文件带着展开的面板
-    const cloneMenuBtn = clone.querySelector('#btnMenu');
-    if (cloneMenuBtn) cloneMenuBtn.setAttribute('aria-expanded', 'false');
-    const cloneMenuPanel = clone.querySelector('#ioMenuPanel');
-    if (cloneMenuPanel) cloneMenuPanel.setAttribute('hidden', '');
-    // 源码里所有可编辑块统一写回 contenteditable="true"
-    clone.querySelectorAll('[contenteditable]').forEach(function (el) {
-      el.setAttribute('contenteditable', 'true');
-    });
-    const toastEl = clone.querySelector('.toast');
-    if (toastEl) toastEl.remove();
-    return '<!DOCTYPE html>\n' + clone.outerHTML;
-  }
-
-  // 导出文件名取自网页 title，过滤文件名非法字符
-  function fileBaseName() {
-    const t = (document.title || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
-    return t || '简历';
-  }
-
-  async function saveFile() {
-    const html = snapshotHTML();
-    const name = fileBaseName() + '.html';
-
-    // 1) 优先使用文件系统接口，直接覆盖原文件
-    if (window.showSaveFilePicker) {
-      try {
-        if (!fileHandle) {
-          fileHandle = await pickSaveHandle({
-            suggestedName: name,
-            types: [{ description: 'HTML 文件', accept: { 'text/html': ['.html'] } }]
-          });
-        }
-        let perm = fileHandle.queryPermission ? await fileHandle.queryPermission({ mode: 'readwrite' }) : 'granted';
-        if (perm !== 'granted' && fileHandle.requestPermission) {
-          perm = await fileHandle.requestPermission({ mode: 'readwrite' });
-        }
-        if (perm === 'granted') {
-          const writable = await fileHandle.createWritable();
-          await writable.write(html);
-          await writable.close();
-          toast('已导出 HTML「' + name + '」');
-          return;
-        }
-      } catch (err) {
-        if (err && err.name === 'AbortError') return; // 用户取消
-        fileHandle = null; // 其它错误：走下载兜底
-      }
-    }
-
-    // 2) 兜底：下载一份副本，手动覆盖原文件
-    downloadFile(name, html, 'text/html;charset=utf-8');
-    toast('已下载 HTML 副本，用它覆盖原文件');
-  }
-
-  btnSave.addEventListener('click', saveFile);
-
-  /* ===== Markdown 导出 / 导入 ===== */
-  function textOf(el) {
-    // 只压缩 ASCII 空白，保留全角空格等排版字符
-    return el ? el.textContent.replace(/[\t\r\n]+/g, ' ').replace(/ {2,}/g, ' ').trim() : '';
-  }
-
-  function escapeHTML(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function escapeAttr(v) {
-    return escapeHTML(v).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  // **xxx** 只是加粗样式：解析时去掉再判定，渲染时还原为 <strong>，不参与任何语法判定
-  function stripMark(s) {
-    return String(s).replace(/\*\*/g, '').trim();
-  }
-
-  function linkifyText(escaped) {
-    // 先匹配 http(s) 链接，再匹配裸邮箱，避免把 URL 里的字符误判为邮箱
-    return escaped.replace(/(https?:\/\/[^\s，。；、）)】"'<>]+)|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, function (m, url, email) {
-      if (url) {
-        // 句末英文标点不算 URL 的一部分（保留 &amp; 等实体的分号）
-        let core = url, tail = '';
-        const tm = url.match(/[.,;:!?]+$/);
-        if (tm && !/&(amp|lt|gt|quot|#39);$/.test(url)) { core = url.slice(0, -tm[0].length); tail = tm[0]; }
-        return '<a href="' + core + '" target="_blank" rel="noopener">' + core + '</a>' + tail;
-      }
-      return '<a href="mailto:' + email + '">' + email + '</a>';
-    });
-  }
-
-  // [文字](地址) 形式的 Markdown 链接 → <a>；文字内支持 **加粗**
-  function mdLinkHTML(text, url) {
-    let href = null;
-    if (/^(https?:\/\/|mailto:)/i.test(url)) href = url;
-    else if (/^(#|\/|\.\.?\/)/.test(url)) href = url; // 页内锚点 / 相对路径
-    else if (EMAIL_RE.test(url)) href = 'mailto:' + url;
-    else if (DOMAIN_RE.test(url)) href = 'https://' + url;
-    if (!href) return null;
-    const attrs = /^(mailto:|#)/i.test(href) ? '' : ' target="_blank" rel="noopener"';
-    const inner = escapeHTML(text).split(/(\*\*[^*]+\*\*)/g).map(function (p) {
-      const bm = p.match(/^\*\*([^*]+)\*\*$/);
-      return bm ? '<strong>' + bm[1] + '</strong>' : p;
-    }).join('');
-    return '<a href="' + escapeAttr(href) + '"' + attrs + '>' + inner + '</a>';
-  }
-
-  function inlineHTML(text) {
-    const s = String(text);
-    const tagRe = /<\s*span\b([^>]*)>|<\s*\/\s*span\s*>/gi;
-    let out = '', last = 0, m;
-
-    function renderChunk(chunk) {
-      // 先拆出 [文字](地址) 链接，其余部分再处理加粗与裸链接
-      return chunk.split(/(\[[^\]\n]+\]\([^)\s]+\))/g).map(function (part) {
-        const lm = part.match(/^\[([^\]\n]+)\]\(([^)\s]+)\)$/);
-        if (lm) {
-          const link = mdLinkHTML(lm[1], lm[2]);
-          if (link) return link;
-        }
-        const escaped = escapeHTML(part);
-        // **xxx** 渲染为加粗；加粗内外的链接 / 邮箱都可识别
-        return escaped.split(/(\*\*[^*]+\*\*)/g).map(function (p) {
-          const bm = p.match(/^\*\*([^*]+)\*\*$/);
-          if (bm) return '<strong>' + linkifyText(bm[1]) + '</strong>';
-          return linkifyText(p);
-        }).join('');
-      }).join('');
-    }
-
-    // 仅保留 <span> 的 style / class 属性，其它标签仍按普通文本转义
-    function spanOpen(attrs) {
-      const styleM = String(attrs || '').match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-      const classM = String(attrs || '').match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-      let html = '<span';
-      if (classM) html += ' class="' + escapeAttr(classM[1] !== undefined ? classM[1] : classM[2]) + '"';
-      if (styleM) html += ' style="' + escapeAttr(styleM[1] !== undefined ? styleM[1] : styleM[2]) + '"';
-      return html + '>';
-    }
-
-    while ((m = tagRe.exec(s))) {
-      out += renderChunk(s.slice(last, m.index));
-      out += /^<\s*\//.test(m[0]) ? '</span>' : spanOpen(m[1]);
-      last = tagRe.lastIndex;
-    }
-    out += renderChunk(s.slice(last));
-    return out;
-  }
-
-  // 单条个人信息：拆成 .k 标签 + .v 内容（仅 .v 可编辑）
-  // 冒号检测会跳过 HTML 标签内部，兼容 <span style="...">标签</span>：值 的写法
-  function contactItemHTML(raw, field) {
-    const s = String(raw).trim();
-    let split = null, inTag = false, spanDepth = 0, tagBuf = '';
-    for (let i = 0; i < s.length; i++) {
-      const ch = s.charAt(i);
-      if (inTag) {
-        tagBuf += ch;
-        if (ch === '>') {
-          inTag = false;
-          if (/^<span\b/i.test(tagBuf)) spanDepth++;
-          else if (/^<\/span\s*>$/i.test(tagBuf)) spanDepth = Math.max(0, spanDepth - 1);
-        }
-      } else if (ch === '<') {
-        inTag = true; tagBuf = '<';
-      } else if (spanDepth === 0 && (ch === ':' || ch === '：')) {
-        split = { label: s.slice(0, i), colon: ch, rest: s.slice(i + 1) };
-        break;
-      }
-    }
-    if (split) {
-      const label = split.label.replace(/^\*{1,2}/, '').replace(/\*{1,2}$/, '').trim();
-      // 仅当开头 ** 是「加粗标签」遗留的闭合符号（数量为奇数）时才去掉，避免破坏 **值** 的加粗
-      let restRaw = split.rest;
-      if (/^\*{1,2}/.test(restRaw) && ((restRaw.match(/\*\*/g) || []).length % 2 === 1)) {
-        restRaw = restRaw.replace(/^\*{1,2}/, '');
-      }
-      const rest = restRaw.trim();
-      const gap = split.colon === '：' ? '' : ' ';
-      return '<span class="k">' + inlineHTML(label + split.colon) + '</span>' + gap +
-        '<span class="v" contenteditable="true" data-field="' + field + '">' + inlineHTML(rest) + '</span>';
-    }
-    return '<span class="v" contenteditable="true" data-field="' + field + '">' + inlineHTML(s) + '</span>';
-  }
-
-  /* 导出 Markdown：保留 <strong> 加粗与 <span style/class> 标签 */
-  function mdTextOf(el) {
-    if (!el) return '';
-    function walk(node) {
-      let out = '';
-      node.childNodes.forEach(function (n) {
-        if (n.nodeType === 3) {
-          out += n.nodeValue;
-        } else if (n.nodeType === 1) {
-          const tag = n.tagName.toLowerCase();
-          if (tag === 'strong' || tag === 'b') {
-            out += '**' + walk(n) + '**';
-          } else if (tag === 'a') {
-            // 文字即地址时直接输出裸地址（导入时会被自动识别）；文字与地址不同则输出 [文字](地址)
-            const href = n.getAttribute('href') || '';
-            const text = walk(n).replace(/[\t\r\n]+/g, ' ').replace(/ {2,}/g, ' ').trim();
-            const same = !href || text === href || href.toLowerCase() === 'mailto:' + text.toLowerCase();
-            out += same ? text : '[' + text + '](' + href + ')';
-          } else if (tag === 'span') {
-            if (!n.hasAttribute('class') && !n.hasAttribute('style')) { out += walk(n); return; }
-            let attrs = '';
-            if (n.hasAttribute('class')) attrs += ' class="' + escapeAttr(n.getAttribute('class')) + '"';
-            if (n.hasAttribute('style')) attrs += ' style="' + escapeAttr(n.getAttribute('style')) + '"';
-            out += '<span' + attrs + '>' + walk(n) + '</span>';
-          } else if (tag === 'br') {
-            out += '\n';
-          } else {
-            out += walk(n);
-          }
+  /* ===== 滚动入场 ===== */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
         }
       });
-      return out;
-    }
-    return walk(el).replace(/[\t\r\n]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
   }
-
-  function buildMarkdown() {
-    const out = [];
-    const name = textOf(document.querySelector('.name'));
-    const role = textOf(document.querySelector('.role'));
-    const titleLine = name ? '# ' + name + (role ? ' · ' + role : '') : (role ? '# · ' + role : '');
-    if (titleLine) out.push(titleLine, '');
-
-    // 个人信息：每个无序列表独立输出，列表之间用空行分隔
-    const contactGroups = [];
-    document.querySelectorAll('#metaList > .meta-list').forEach(function (ul) {
-      const lines = [];
-      Array.prototype.forEach.call(ul.children, function (li) {
-        if (!li.classList.contains('m-item')) return;
-        const kEl = li.querySelector('.k');
-        const vEl = li.querySelector('.v');
-        let t;
-        if (vEl) {
-          const k = kEl ? textOf(kEl) : '';
-          const gap = k && !/：$/.test(k) ? ' ' : ''; // 全角冒号后不留空格
-          t = (k + gap + mdTextOf(vEl)).trim();
-        } else {
-          t = mdTextOf(li);
-        }
-        if (t) lines.push('- ' + t);
-      });
-      if (lines.length) contactGroups.push(lines.join('\n'));
-    });
-    if (contactGroups.length) out.push(contactGroups.join('\n\n'), '');
-
-    // 所有章节按页面上的先后顺序输出；内容区按 子标题(###) / 正文 / 无序列表(-) 原样还原
-    document.querySelectorAll('#resume > .sec').forEach(function (sec) {
-      out.push('## ' + mdTextOf(sec.querySelector('.sec-head h2')), '');
-
-      const content = sec.querySelector('.content');
-      if (!content) return;
-      Array.prototype.forEach.call(content.children, function (el) {
-        if (el.classList.contains('subhead')) {
-          out.push('### ' + mdTextOf(el), '');
-        } else if (el.tagName === 'UL' || el.tagName === 'OL') {
-          Array.prototype.forEach.call(el.children, function (li) {
-            out.push('- ' + mdTextOf(li));
-          });
-          out.push('');
-        } else {
-          const text = mdTextOf(el);
-          if (text) out.push(text, '');
-        }
-      });
-    });
-
-    // AI-NOTE 文本
-    const ai = document.querySelector('.ai-note');
-    const aiText = ai ? ai.textContent.replace(/[ \t]+/g, ' ').trim() : '';
-    if (aiText) out.push('<!-- AI-NOTE', aiText, '-->', '');
-
-    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
-  }
-
-  async function exportMarkdown() {
-    const md = buildMarkdown();
-    const fname = fileBaseName() + '.md';
-
-    // 优先用文件系统接口，避免浏览器拦截下载
-    if (window.showSaveFilePicker) {
-      try {
-        const handle = await pickSaveHandle({
-          suggestedName: fname,
-          types: [{ description: 'Markdown 文件', accept: { 'text/markdown': ['.md'] } }]
-        });
-        const writable = await handle.createWritable();
-        await writable.write(md);
-        await writable.close();
-        toast('已导出 Markdown（' + md.length + ' 字符）');
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-
-    downloadFile(fname, md, 'text/markdown;charset=utf-8');
-    toast('已导出 Markdown（' + md.length + ' 字符）；若未看到文件，请允许本页下载');
-  }
-
-  /* ===== Markdown 解析：个人信息 = 列表，章节 = 内容区（子标题 / 正文 / 无序列表） ===== */
-  function joinPara(a, b) {
-    if (!a) return b;
-    const cjk = /[\u3000-\u9fff\uff00-\uffef]/;
-    return cjk.test(a.slice(-1)) || cjk.test(b.charAt(0)) ? a + b : a + ' ' + b;
-  }
-
-  function parseMarkdown(src) {
-    const lines = src.replace(/\r\n?/g, '\n').split('\n');
-    const data = { name: '', role: '', contactLists: [], sections: [], ai: '' };
-    let section = null, para = null, inAi = false, aiLines = [];
-    let currentContactList = null, listOpen = false;
-
-    function flushPara() {
-      if (para === null) return;
-      if (section) section.blocks.push({ type: 'p', text: para });
-      para = null;
-    }
-
-    lines.forEach(function (raw) {
-      const rawTrim = raw.trim();
-      if (inAi) {
-        if (/^-->$/.test(rawTrim)) { inAi = false; return; }
-        aiLines.push(raw);
-        return;
-      }
-      if (/^<!--\s*AI-(ONLY|NOTE)/i.test(rawTrim)) { flushPara(); inAi = true; return; }
-      // 空行：结束段落，同时结束当前列表（空行隔开的列表视为两个独立列表）
-      if (!rawTrim) { flushPara(); listOpen = false; currentContactList = null; return; }
-      if (/^([-*_])\1{2,}$/.test(rawTrim)) { flushPara(); listOpen = false; currentContactList = null; return; }
-
-      let m;
-
-      // 一级标题：姓名 · 职位（姓名/职位本身不带样式，去掉 **）
-      if ((m = rawTrim.match(/^#\s+(.+)$/))) {
-        const parts = m[1].split(/\s*[·|｜]\s*|\s{2,}|　+/);
-        data.name = stripMark(parts[0] || '');
-        data.role = stripMark(parts.slice(1).join(' '));
-        currentContactList = null;
-        return;
-      }
-
-      // 二级标题：章节（标题、顺序均以 Markdown 为准；保留 ** 供渲染加粗）
-      if ((m = rawTrim.match(/^##\s+(.+)$/))) {
-        flushPara(); listOpen = false; currentContactList = null;
-        section = { title: m[1].trim(), blocks: [] };
-        data.sections.push(section);
-        return;
-      }
-
-      // 三级标题：内容区子标题（保留 ** 供渲染加粗）
-      if ((m = rawTrim.match(/^###\s+(.+)$/))) {
-        flushPara(); listOpen = false;
-        if (section) section.blocks.push({ type: 'h3', text: m[1].trim() });
-        return;
-      }
-
-      // 第一个 ## 之前：个人信息，仅解析无序列表；空行隔开的视为独立列表
-      if (!section) {
-        if ((m = rawTrim.match(/^[-*+]\s+(.+)$/))) {
-          if (!currentContactList) {
-            currentContactList = [];
-            data.contactLists.push(currentContactList);
-          }
-          currentContactList.push(m[1].trim());
-        } else {
-          currentContactList = null;
-        }
-        return;
-      }
-
-      // 无序列表项：同一列表内连续项合并；空行/其它块之后的项开启新列表
-      if ((m = rawTrim.match(/^[-*+]\s+(.+)$/))) {
-        flushPara();
-        const itemRaw = m[1].trim();
-        const last = section.blocks[section.blocks.length - 1];
-        if (listOpen && last && last.type === 'ul') last.items.push(itemRaw);
-        else section.blocks.push({ type: 'ul', items: [itemRaw] });
-        listOpen = true;
-        return;
-      }
-
-      // 普通段落：相邻非空行合并为一段
-      listOpen = false;
-      para = joinPara(para, rawTrim);
-    });
-
-    flushPara();
-    data.ai = aiLines.join('\n').trim();
-    return data;
-  }
-
-  function makeEditable(el, field) {
-    el.setAttribute('contenteditable', 'true');
-    if (field) el.setAttribute('data-field', field);
-    return el;
-  }
-
-  // 导入新内容后，同步更新页面标题与结构化数据
-  function updateMeta(name, role) {
-    if (name) {
-      document.title = 'LiteCV · ' + (role ? name + ' - ' + role + ' · 简历' : name + ' - 简历');
-      const author = document.querySelector('meta[name="author"]');
-      if (author) author.setAttribute('content', name);
-    }
-    const ld = document.querySelector('script[type="application/ld+json"]');
-    if (ld && (name || role)) {
-      try {
-        const info = JSON.parse(ld.textContent);
-        if (name) info.name = name;
-        if (role) info.jobTitle = role;
-        ld.textContent = JSON.stringify(info, null, 2);
-      } catch (err) { /* 结构化数据格式异常时忽略 */ }
-    }
-  }
-
-  function applyMarkdown(data) {
-    const page = document.getElementById('resume');
-
-    // 姓名 / 职位
-    const nameEl = document.querySelector('.name');
-    const roleEl = document.querySelector('.role');
-    if (data.name && nameEl) nameEl.textContent = data.name;
-    if (data.role && roleEl) roleEl.textContent = data.role;
-    updateMeta(data.name, data.role);
-
-    // 个人信息：每个无序列表独立重建；偶数项 grid、奇数项 flex
-    const metaList = document.getElementById('metaList');
-    if (metaList) {
-      metaList.innerHTML = '';
-      let contactNo = 0;
-      data.contactLists.forEach(function (items) {
-        if (!items.length) return;
-        const ul = document.createElement('ul');
-        ul.className = 'meta-list ' + (items.length % 2 === 0 ? 'meta-grid' : 'meta-flex');
-        items.forEach(function (txt) {
-          contactNo++;
-          const li = document.createElement('li');
-          li.className = 'm-item';
-          li.innerHTML = contactItemHTML(txt, 'contact-' + contactNo);
-          ul.appendChild(li);
-        });
-        metaList.appendChild(ul);
-      });
-    }
-
-    // 所有章节整体重建：教育、工作、项目等一律按内容区统一处理
-    Array.from(page.children).forEach(function (n) {
-      if (n.classList.contains('sec')) n.remove();
-    });
-
-    const aiEl = page.querySelector('.ai-note');
-    let secNo = 0;
-
-    data.sections.forEach(function (sec) {
-      secNo++;
-      const node = document.createElement('section');
-      node.className = 'sec';
-      node.setAttribute('data-field', 'section-' + secNo);
-      const headWrap = document.createElement('div');
-      headWrap.className = 'sec-head';
-      const h2 = makeEditable(document.createElement('h2'), 'section-title');
-      h2.innerHTML = inlineHTML(sec.title);
-      headWrap.appendChild(h2);
-      node.appendChild(headWrap);
-
-      const content = document.createElement('div');
-      content.className = 'content';
-      let n = 0;
-      sec.blocks.forEach(function (b) {
-        if (b.type === 'h3') {
-          const h = makeEditable(document.createElement('h3'), 's' + secNo + '-h' + (++n));
-          h.className = 'subhead';
-          h.innerHTML = inlineHTML(b.text);
-          content.appendChild(h);
-        } else if (b.type === 'p') {
-          const p = makeEditable(document.createElement('p'), 's' + secNo + '-p' + (++n));
-          p.className = 'lead';
-          p.innerHTML = inlineHTML(b.text);
-          content.appendChild(p);
-        } else if (b.type === 'ul') {
-          const ul = document.createElement('ul');
-          ul.className = 'bullets';
-          b.items.forEach(function (txt) {
-            const li = makeEditable(document.createElement('li'), 's' + secNo + '-b' + (++n));
-            li.innerHTML = inlineHTML(txt);
-            ul.appendChild(li);
-          });
-          content.appendChild(ul);
-        }
-      });
-      node.appendChild(content);
-
-      page.insertBefore(node, aiEl || null);
-    });
-
-    // AI 文本（导入的 MD 未包含 AI-NOTE 时清空旧内容）
-    if (aiEl) aiEl.textContent = data.ai || '';
-
-    // 新节点同步为当前编辑状态
-    const wasEditing = body.classList.contains('editing');
-    setEditing(wasEditing);
-    syncLinks(document);
-  }
-
-  function importMarkdown(text, sourceName) {
-    const data = parseMarkdown(text);
-    const hasContacts = data.contactLists.some(function (l) { return l.length; });
-    if (!data.name && !data.sections.length && !hasContacts) {
-      toast('没有识别到简历结构，请检查 Markdown 格式');
-      return;
-    }
-    applyMarkdown(data);
-    toast('已导入「' + sourceName + '」：' + data.sections.length + ' 个章节');
-  }
-
-  btnExportMd.addEventListener('click', exportMarkdown);
-  btnImportMd.addEventListener('click', function () { mdInput.click(); });
-  mdInput.addEventListener('change', function () {
-    const f = mdInput.files && mdInput.files[0];
-    if (!f) return;
-    readFile(f, 'text', function (text) { importMarkdown(text, f.name); });
-    mdInput.value = '';
-  });
-
-  // 拖拽 .md 文件导入
-  function isMarkdownLike(file) {
-    return !!file && (/\.(md|markdown|txt)$/i.test(file.name) || /text\/(markdown|x-markdown)/.test(file.type));
-  }
-  function hasFiles(e) {
-    return !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'));
-  }
-  let dragDepth = 0;
-  function endDrag() {
-    dragDepth = 0;
-    body.classList.remove('dragging');
-  }
-  // 编辑态拖到照片框：交给照片框自己处理，不显示「导入 Markdown」遮罩
-  function isPhotoTarget(e) {
-    return body.classList.contains('editing') && e.target && e.target.closest && !!e.target.closest('#photoBox');
-  }
-  document.addEventListener('dragenter', function (e) {
-    if (!hasFiles(e)) return;
-    if (isPhotoTarget(e)) { endDrag(); return; }
-    dragDepth++;
-    body.classList.add('dragging');
-  });
-  document.addEventListener('dragover', function (e) {
-    if (!hasFiles(e)) return;
-    e.preventDefault();
-    if (isPhotoTarget(e)) { endDrag(); return; }
-    body.classList.add('dragging');
-  });
-  document.addEventListener('dragleave', function (e) {
-    if (!hasFiles(e)) return;
-    // relatedTarget 为空表示拖出了整个窗口，直接复位，避免遮罩卡住
-    if (!e.relatedTarget) { endDrag(); return; }
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) body.classList.remove('dragging');
-  });
-  document.addEventListener('drop', function (e) {
-    if (e.defaultPrevented) return; // 已被照片框等专门处理
-    endDrag();
-    if (!hasFiles(e)) return;
-    // 任何文件都不交给浏览器默认打开，否则当前页面会被拖入的文件替换
-    e.preventDefault();
-    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (!isMarkdownLike(f)) {
-      toast('仅支持拖入 Markdown（.md）文件导入简历');
-      return;
-    }
-    readFile(f, 'text', function (text) { importMarkdown(text, f.name); });
-  });
-  window.addEventListener('blur', endDrag);
-
-  // Ctrl/Cmd + S 保存
-  document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 's') {
-      e.preventDefault();
-      saveFile();
-    }
-  });
-
-  // Ctrl/Cmd + P 打印时临时收起编辑态（AI 文本随之隐藏），打印结束后恢复
-  window.addEventListener('beforeprint', function () {
-    editBeforePrint = body.classList.contains('editing');
-    if (editBeforePrint) setEditing(false);
-  });
-  window.addEventListener('afterprint', function () {
-    if (editBeforePrint) setEditing(true);
-    editBeforePrint = false;
-  });
-
-  // 粘贴时只保留纯文本，避免外部样式破坏版式
-  function insertPlainText(text) {
-    const sel = window.getSelection();
-    if (!sel || !sel.rangeCount) return;
-    const range = sel.getRangeAt(0);
-    range.deleteContents();
-    const node = document.createTextNode(text);
-    range.insertNode(node);
-    range.setStartAfter(node);
-    range.collapse(true);
-    sel.removeAllRanges();
-    sel.addRange(range);
-    // 手动插入不会触发 input 事件，补发一次以同步链接 href
-    const host = (document.activeElement && document.activeElement.closest && document.activeElement.closest('[contenteditable="true"]')) || document.activeElement;
-    if (host && host.dispatchEvent) host.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-  document.addEventListener('paste', function (e) {
-    if (!body.classList.contains('editing')) return;
-    const target = e.target;
-    if (!target || !target.isContentEditable) return;
-    const cd = e.clipboardData || window.clipboardData;
-    const text = cd ? cd.getData('text/plain') : '';
-    if (!text) return;
-    const sel = window.getSelection();
-    if (!sel || !sel.rangeCount) return;
-    e.preventDefault();
-    insertPlainText(text.replace(/\r\n?/g, '\n').replace(/\s*\n+\s*/g, ' '));
-  });
-
-  /* ===== 编辑模式下更换照片 ===== */
-  function storePhoto(dataUrl) {
-    try {
-      if (dataUrl) localStorage.setItem(PHOTO_KEY, dataUrl);
-      else localStorage.removeItem(PHOTO_KEY);
-      return true;
-    } catch (err) {
-      return false; // 超出配额或 file:// 下不可用
-    }
-  }
-
-  function applyPhoto(dataUrl) {
-    if (!dataUrl) return;
-    photo.src = dataUrl;
-  }
-
-  // 读取照片后压缩到最长边 320px 的 JPEG，再写入页面与本地缓存
-  const IMAGE_EXT_RE = /\.(png|jpe?g|gif|webp|bmp|svg)$/i;
-  function loadPhotoFile(file) {
-    if (!file) return;
-    // 某些来源的 File.type 为空，用扩展名兜底
-    if (!/^image\//.test(file.type || '') && !IMAGE_EXT_RE.test(file.name || '')) {
-      toast('请选择图片文件');
-      return;
-    }
-    readFile(file, 'dataURL', function (dataUrl) {
-      const img = new Image();
-      img.onload = function () {
-        const maxSide = 320;
-        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-        const w = Math.max(1, Math.round(img.naturalWidth * scale));
-        const h = Math.max(1, Math.round(img.naturalHeight * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, w, h); // 透明 PNG 转 JPEG 前垫白底
-        ctx.drawImage(img, 0, 0, w, h);
-        const out = canvas.toDataURL('image/jpeg', 0.85);
-        applyPhoto(out);
-        if (!storePhoto(out)) toast('照片已更换，但未能写入本地缓存，导出 HTML 后可保留');
-      };
-      img.onerror = function () { toast('图片读取失败，请换一张试试'); };
-      img.src = dataUrl;
-    });
-  }
-
-  // 打开页面时恢复上次换的照片
-  try {
-    const saved = localStorage.getItem(PHOTO_KEY);
-    if (saved) applyPhoto(saved);
-  } catch (err) {}
-
-  photoBox.addEventListener('click', function () {
-    if (body.classList.contains('editing')) photoInput.click();
-  });
-
-  photoReset.addEventListener('click', function (e) {
-    e.stopPropagation();
-    photo.src = DEFAULT_PHOTO;
-    if (storePhoto(null)) toast('已恢复默认头像');
-    else toast('已恢复默认头像，但本地缓存清除失败，刷新后可能仍显示旧照片');
-  });
-
-  photoInput.addEventListener('change', function () {
-    const file = photoInput.files && photoInput.files[0];
-    loadPhotoFile(file);
-    photoInput.value = ''; // 允许连续选同一张
-  });
-
-  // 拖动图片可直接替换（编辑模式）
-  photoBox.addEventListener('dragover', function (e) {
-    if (!body.classList.contains('editing')) return;
-    e.preventDefault();
-  });
-  photoBox.addEventListener('drop', function (e) {
-    if (!body.classList.contains('editing')) return;
-    e.preventDefault();
-    endDrag();
-    loadPhotoFile(e.dataTransfer.files && e.dataTransfer.files[0]);
-  });
-
-  /* 编辑链接文字时，同步更新 href */
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const DOMAIN_RE = /^(?:[\w-]+\.)+[a-z]{2,}(?:\/[^\s]*)?$/i;
-
-  function normalizeHref(a) {
-    const raw = (a.textContent || '').replace(/[\u200b\s]+/g, '');
-    if (!raw) return null;
-    if (/^https?:\/\//i.test(raw)) return raw;
-    if (/^mailto:/i.test(raw)) return raw;
-    if (EMAIL_RE.test(raw)) return 'mailto:' + raw;
-    if (DOMAIN_RE.test(raw)) {
-      // 沿用原有 http(s) 协议，只在没有协议时补 https://
-      const cur = a.getAttribute('href') || '';
-      const proto = cur.match(/^https?:\/\//i);
-      return (proto ? proto[0].toLowerCase() : 'https://') + raw;
-    }
-    return null; // 不是网址，不动原来的 href
-  }
-
-  function syncLinks(scope) {
-    const root = (scope && scope.querySelectorAll) ? scope : document;
-    root.querySelectorAll('a[href]').forEach(function (a) {
-      const next = normalizeHref(a);
-      if (next && a.getAttribute('href') !== next) a.setAttribute('href', next);
-    });
-  }
-
-  document.addEventListener('input', function (e) {
-    const el = e.target;
-    if (!el || !el.closest) return;
-    // 手动改姓名 / 职位时同步 title、meta author 与 JSON-LD
-    if (el.classList && (el.classList.contains('name') || el.classList.contains('role'))) {
-      updateMeta(textOf(document.querySelector('.name')), textOf(document.querySelector('.role')));
-    }
-    const own = el.closest('a[href]'); // 光标就在 a 内部
-    if (own) {
-      const next = normalizeHref(own);
-      if (next) own.setAttribute('href', next);
-    }
-    if (el.querySelectorAll) syncLinks(el); // a 在可编辑容器内部
-  });
-
-  document.addEventListener('focusout', function (e) {
-    const el = e.target;
-    if (!el || !el.querySelectorAll) return;
-    syncLinks(el);
-    // 兜底：整份文档再对一遍，覆盖文字节点直接落在 a 内部的情况
-    syncLinks(document);
-  });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
