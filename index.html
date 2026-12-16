@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiteCV · 单文件在线简历，打开浏览器就能写</title>
-<meta name="description" content="LiteCV 是一款单文件、零依赖的在线简历工具：打开即浏览，点击即编辑，支持更换头像、Markdown 导入导出与打印导出 PDF。">
-<meta name="keywords" content="LiteCV,在线简历,简历模板,单文件简历,HTML简历,Markdown简历,导出PDF">
-<meta name="author" content="LiteCV">
-<meta property="og:title" content="LiteCV · 单文件在线简历">
-<meta property="og:description" content="打开即浏览，点击即编辑。单文件、零依赖的在线简历工具。">
+<title>轻简历 LiteCV · 单文件在线简历，打开浏览器就能写</title>
+<meta name="description" content="轻简历（LiteCV）是一款单文件、零依赖的在线简历工具：打开即浏览，点击即编辑，支持更换头像、Markdown 导入导出与打印导出 PDF。">
+<meta name="keywords" content="轻简历,LiteCV,在线简历,简历模板,单文件简历,HTML简历,Markdown简历,导出PDF">
+<meta name="author" content="轻简历 LiteCV">
+<meta property="og:title" content="轻简历 LiteCV · 单文件在线简历">
+<meta property="og:description" content="打开即浏览，点击即编辑。轻简历（LiteCV）是一款单文件、零依赖的在线简历工具。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%2316161b'/%3E%3Cpath%20d='M6.5%204.5h7L18%209v10.5H6.5z'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M13.5%204.5V9H18'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%2013h6M9%2016h4'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -56,7 +56,8 @@
   }
   header.nav.scrolled{ border-bottom-color:var(--line); background:rgba(245,242,234,.94); }
   .nav-inner{ height:64px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  .brand{ display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:18px; color:var(--ink); letter-spacing:.01em; }
+  .brand{ display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:18px; color:var(--ink); letter-spacing:.01em; }
+  .brand-en{ font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-left:8px; border-left:1px solid var(--line); }
   .brand svg{ width:28px; height:28px; }
   .brand svg rect{ fill:var(--ink); }
   .brand svg path{ stroke:#fff; fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
@@ -381,9 +382,10 @@
 <!-- ===== 导航 ===== -->
 <header class="nav" id="topNav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="LiteCV 首页">
+    <a class="brand" href="#top" aria-label="轻简历 LiteCV 首页">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"></rect><path d="M6.5 4.5h7L18 9v10.5H6.5z"></path><path d="M13.5 4.5V9H18"></path><path d="M9 13h6M9 16h4"></path></svg>
-      <span>LiteCV</span>
+      <span>轻简历</span>
+      <span class="brand-en">LiteCV</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="主导航">
       <a href="#features">功能特性</a>
@@ -404,7 +406,7 @@
     <div>
       <span class="eyebrow">单文件 · 零依赖 · 离线可用</span>
       <h1>打开浏览器，<br>就能写好一份<em>专业简历</em></h1>
-      <p class="lead">LiteCV 是一款轻量的在线简历工具。整个简历只有一个 HTML 文件，双击即可浏览；点击「编辑模式」，文字、头像、模块都能直接改，改完一键导出 HTML、Markdown 或 PDF。</p>
+      <p class="lead">轻简历（LiteCV）是一款轻量的在线简历工具。整个简历只有一个 HTML 文件，双击即可浏览；点击「编辑模式」，文字、头像、模块都能直接改，改完一键导出 HTML、Markdown 或 PDF。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#start">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -643,7 +645,8 @@
   <div class="wrap foot-inner">
     <a class="foot-brand" href="#top">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"></rect><path d="M6.5 4.5h7L18 9v10.5H6.5z"></path><path d="M13.5 4.5V9H18"></path><path d="M9 13h6M9 16h4"></path></svg>
-      <span>LiteCV</span>
+      <span>轻简历</span>
+      <span class="brand-en">LiteCV</span>
     </a>
     <nav class="foot-links" aria-label="页脚导航">
       <a href="#features">功能特性</a>
@@ -651,7 +654,7 @@
       <a href="#formats">文件格式</a>
       <a href="#start">快速开始</a>
     </nav>
-    <span>© 2026 LiteCV · 单文件在线简历</span>
+    <span>© 2026 轻简历 LiteCV · 单文件在线简历</span>
   </div>
 </footer>
 
