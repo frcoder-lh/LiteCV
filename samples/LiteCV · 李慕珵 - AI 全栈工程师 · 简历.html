@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteCV · 李慕珵 - AI 全栈工程师 · 简历</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%23222222'/%3E%3Cpath%20d='M6.5%204.5h7L18%209v10.5H6.5z'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M13.5%204.5V9H18'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%2013h6M9%2016h4'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="author" content="李慕珵">
+<meta name="description" content="李慕珵，AI 全栈工程师简历。">
+<meta name="keywords" content="李慕珵,AI 全栈工程师,简历">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "李慕珵",
+  "jobTitle": "AI 全栈工程师",
+  "description": "李慕珵，AI 全栈工程师简历。",
+  "telephone": "138-0013-5678",
+  "email": "frcoder.lh@hotmail.com",
+  "sameAs": [
+    "http://blog.csdn.net/u012107143",
+    "https://github.com/frcoder-lh"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "杭州",
+    "addressCountry": "CN"
+  }
+}</script>
+<style>
+  :root{
+    --ink:#111;
+    --text:#222;
+    --link:#1a4f8a;
+    --link-soft:rgba(26,79,138,.28);
+    --edit-rgb:11,122,90;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:#eef0f2;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:13px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 工具条（不打印） ===== */
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;
+    padding:10px 16px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid #e3e3e3;
+    font-size:12.5px;
+  }
+  .toolbar .brand{ display:inline-flex; align-items:center; gap:8px; margin-right:auto; font-size:22px; font-weight:800; color:var(--text); letter-spacing:.3px; line-height:1; }
+  .brand-logo{ width:28px; height:28px; flex:none; display:block; }
+  .brand-logo rect{ fill:var(--text); }
+  .brand-logo path{ fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .btn{
+    appearance:none; cursor:pointer;
+    border:1px solid #d5d5d5; background:#fff; color:var(--text);
+    padding:5px 12px; border-radius:6px;
+    font-size:12.5px; line-height:1.4; font-family:inherit;
+    transition:all .15s ease;
+  }
+  .btn:hover{ border-color:#aaa; background:#fafafa; }
+  .btn.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  /* 导入 / 导出下拉菜单 */
+  .toolbar .menu{ position:relative; }
+  .menu-panel{
+    position:absolute; right:0; top:calc(100% + 6px); z-index:60;
+    min-width:136px; padding:5px;
+    display:flex; flex-direction:column; gap:2px;
+    background:#fff; border:1px solid #dcdcdc; border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.14);
+  }
+  .menu-panel[hidden]{ display:none; }
+  .menu-item{
+    appearance:none; border:0; background:transparent; cursor:pointer;
+    text-align:left; font:inherit; color:var(--text);
+    padding:8px 10px; border-radius:5px; white-space:nowrap;
+  }
+  .menu-item:hover, .menu-item:focus-visible{ background:#f2f5f8; outline:none; }
+  /* 编辑态只保留「完成编辑」按钮 */
+  body.editing .toolbar .btn:not(#btnEdit),
+  body.editing .toolbar .menu{ display:none; }
+
+  /* ===== A4 页面 ===== */
+  .page{
+    position:relative;
+    width:210mm;
+    min-height:297mm;
+    margin:22px auto 40px;
+    padding:15mm 17mm 13mm;
+    background:#fff;
+    box-shadow:0 2px 20px rgba(0,0,0,.12);
+  }
+
+  /* ===== 头部 ===== */
+  .head{ display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+  .head-main{ flex:1 1 auto; min-width:0; }
+
+  .name-line{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .name{
+    font-size:clamp(26px, 6.5vw + 4px, 34px); font-weight:700; letter-spacing:3px; line-height:1.1; color:var(--ink);
+  }
+  .role{ font-size:14px; font-weight:600; color:var(--text); letter-spacing:.5px; }
+
+  /* ===== 个人信息：可包含多个无序列表；每个列表偶数项 grid、奇数项 flex ===== */
+  .meta-groups{ width:500px; max-width:100%; margin-top:15px; }
+  .meta-list{
+    list-style:none; margin:0; padding:0;
+    font-size:12.5px;
+  }
+  .meta-list + .meta-list{ margin-top:4px; }
+  .meta-list.meta-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:4px 26px;
+  }
+  .meta-list.meta-flex{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 30px;
+  }
+  .meta-list .m-item{
+    list-style:none; margin:0; padding:0;
+    min-width:0; max-width:100%;
+  }
+  .meta-list .k{ color:inherit; }
+  .meta-list .v{ min-width:0; overflow-wrap:anywhere; }
+  a{ color:var(--link); text-decoration:none; border-bottom:1px solid var(--link-soft); }
+  a:hover{ border-bottom-color:var(--link); }
+
+  .photo-box{ position:relative; flex:0 0 auto; width:26mm; }
+  .photo{
+    width:100%; height:auto; display:block;
+    border:1px solid #e6e6e6; background:#fafafa;
+  }
+  body.editing .photo-box{ cursor:pointer; }
+  body.editing .photo-box::after{
+    content:"更换照片";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(17,17,17,.55); color:#fff;
+    font-size:11px; letter-spacing:1px; font-weight:500;
+    opacity:0; transition:opacity .15s ease;
+  }
+  body.editing .photo-box:hover::after{ opacity:1; }
+  /* 编辑态底部提供恢复默认照片入口 */
+  .photo-reset{
+    display:none; position:absolute; left:0; right:0; bottom:0; z-index:1;
+    margin:0; border:0; padding:3px 0; cursor:pointer; font-family:inherit;
+    background:rgba(17,17,17,.62); color:#fff; font-size:11px; letter-spacing:1px;
+  }
+  body.editing .photo-reset{ display:block; }
+
+  /* ===== 章节 ===== */
+  .sec{ margin-top:15px; }
+  .sec-head{
+    border-bottom:2px solid #a8a8a8;
+    padding-bottom:4px; margin-bottom:9px;
+  }
+  .sec-head h2{
+    margin:0; font-size:20px; font-weight:700; letter-spacing:1.5px;
+    color:var(--ink); line-height:1.35;
+  }
+
+  /* ===== 内容区：子标题 / 正文 / 无序列表，可任意组合 ===== */
+  .content > :first-child{ margin-top:0; }
+  /* 仅对带内联宽度的 span 启用 inline-block（如 Markdown 中的 <span style="width:5em;">） */
+  .content span[style*="width"]{ display:inline-block; }
+
+  /* 子标题（###） */
+  .subhead{
+    margin:11px 0 0;
+    font-size:14px; font-weight:700; color:var(--ink); line-height:1.6;
+  }
+
+  /* 正文段落 */
+  .lead{ font-size:13px; color:var(--text); margin:4px 0 0; }
+
+  ul.bullets{ list-style:none; margin:4px 0 0; padding:0; }
+  ul.bullets li{
+    padding-left:1.2em; text-indent:-1.2em; margin:1px 0;
+    font-size:13px; line-height:1.7; color:var(--text);
+  }
+  ul.bullets li::before{
+    content:"➢"; display:inline-block; width:1.3em;
+    text-indent:0; vertical-align:0.08em;
+    font-size:12px; color:var(--text); line-height:1.72;
+  }
+
+  /* ===== AI-NOTE 隐藏文本（PDF 文本层可见，人眼不可见） ===== */
+  .ai-note{
+    position:absolute; left:0; bottom:3mm; width:100%;
+    margin:0; padding:0 17mm;
+    color:#fff; font-size:1px; line-height:1.2px;
+    white-space:normal; word-break:break-all;
+    letter-spacing:0; font-weight:400;
+    pointer-events:none; user-select:none;
+  }
+  .ai-note::selection{ background:transparent; }
+  body.editing .ai-note{
+    position:static; width:auto; margin-top:18px; padding:10px 12px;
+    color:#8a3a1a; background:#fff8e6; border:1px dashed #e0b978; border-radius:6px;
+    font-size:11px; line-height:1.7; word-break:break-word;
+    pointer-events:auto; user-select:text;
+  }
+  body.editing .ai-note::before{
+    content:"AI 专用文本（仅编辑模式可见，预览与打印时隐藏，仍保留在 PDF 文本层）";
+    display:block; margin-bottom:6px; font-weight:600; color:#a8551f;
+  }
+
+  /* ===== 编辑态 ===== */
+  body.editing [contenteditable="true"]{
+    outline:1px dashed rgba(var(--edit-rgb), .45);
+    outline-offset:2px; border-radius:2px;
+  }
+  body.editing [contenteditable="true"]:hover{ background:rgba(var(--edit-rgb), .06); }
+  body.editing [contenteditable="true"]:focus{
+    outline:1.5px solid rgba(var(--edit-rgb), .75); background:rgba(var(--edit-rgb), .04);
+  }
+  body.editing a{ pointer-events:none; }
+
+  /* ===== 拖拽导入遮罩 ===== */
+  #dropMask{
+    position:fixed; inset:0; z-index:98; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(17,17,17,.55);
+    pointer-events:none; /* 不拦截 drop，保证照片框等拖放目标能收到事件 */
+  }
+  #dropMask span{
+    padding:22px 34px; border:2px dashed #fff; border-radius:10px;
+    color:#fff; font-size:15px; letter-spacing:1px; background:rgba(0,0,0,.25);
+  }
+  body.dragging #dropMask{ display:flex; }
+
+  /* ===== 下载工作台提示 ===== */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    max-width:80vw; z-index:99; pointer-events:none;
+    background:var(--ink); color:#fff; font-size:12.5px; line-height:1.6;
+    padding:8px 15px; border-radius:6px;
+    box-shadow:0 6px 20px rgba(0,0,0,.22);
+  }
+
+  /* ===== 打印 / PDF ===== */
+  @page{ size:A4; margin:0; }
+
+  @media print{
+    html,body{ background:#fff; }
+    body{ font-size:13px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .toolbar, .no-print{ display:none !important; }
+    .page{
+      width:210mm; min-height:auto; margin:0; padding:13mm 17mm 11mm;
+      box-shadow:none; border-radius:0;
+    }
+    [contenteditable="true"]{ outline:none !important; background:transparent !important; }
+    .sec-head{ break-inside:avoid; page-break-inside:avoid; break-after:avoid; page-break-after:avoid; }
+    .subhead{ break-after:avoid; page-break-after:avoid; }
+    ul.bullets li{ break-inside:avoid; page-break-inside:avoid; }
+    a{ color:var(--link); }
+    .ai-note{
+      position:absolute !important; left:0; bottom:3mm;
+      width:100% !important; margin:0 !important; padding:0 17mm !important;
+      color:#fff !important; font-size:1px !important; line-height:1.2px !important;
+      background:transparent !important; border:0 !important;
+      pointer-events:none !important;
+    }
+    body.editing .ai-note::before{ display:none !important; }
+    .photo-box::after{ display:none !important; }
+    .photo-reset{ display:none !important; }
+    .toast{ display:none !important; }
+    #dropMask{ display:none !important; }
+  }
+
+  /* 窄窗口：保留 A4 版式，仅收窄内边距，避免横向滚动 */
+  @media screen and (max-width:860px){
+    .page{ width:calc(100% - 20px); margin:10px auto; padding:22px 24px; }
+    .name{ letter-spacing:2px; }
+  }
+  @media screen and (max-width:560px){
+    .toolbar{ padding:8px 12px; gap:6px; }
+    .toolbar .brand{ font-size:18px; gap:6px; }
+    .brand-logo{ width:24px; height:24px; }
+    .btn{ padding:7px 10px; }
+    .menu-item{ padding:10px 12px; }
+    .page{ padding:18px 14px; }
+    .head{ gap:12px; }
+    .photo-box{ width:22mm; }
+    .name{ letter-spacing:1px; }
+    .role{ font-size:13px; }
+    .meta-groups{ width:100%; }
+    .meta-list.meta-grid{ grid-template-columns:1fr; gap:4px 16px; }
+    .meta-list.meta-flex{ justify-content:flex-start; gap:2px 16px; }
+    .lead, ul.bullets li{ font-size:12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 工具条：编辑 / 导入导出 / 打印 ===== -->
+
+
+<!-- ===== 拖拽导入遮罩 ===== -->
+
+
+<!-- ===== A4 页面 ===== -->
+<main class="page" id="resume">
+
+  <!-- 头部 -->
+  <header class="head">
+    <div class="head-main">
+      <div class="name-line">
+        <div class="name">李慕珵</div>
+        <div class="role">AI 全栈工程师</div>
+      </div>
+
+      <div class="meta-groups" id="metaList"><ul class="meta-list meta-grid"><li class="m-item"><span class="k">Phone:</span> <span class="v">138-0013-5678</span></li><li class="m-item"><span class="k">Blog:</span> <span class="v"><a href="http://blog.csdn.net/u012107143" target="_blank" rel="noopener">http://blog.csdn.net/u012107143</a></span></li><li class="m-item"><span class="k">Email:</span> <span class="v"><a href="mailto:frcoder.lh@hotmail.com">frcoder.lh@hotmail.com</a></span></li><li class="m-item"><span class="k">Github:</span> <span class="v"><a href="https://github.com/frcoder-lh" target="_blank" rel="noopener">https://github.com/frcoder-lh</a></span></li></ul><ul class="meta-list meta-flex"><li class="m-item"><span class="k">Current City:</span> <span class="v">杭州</span></li><li class="m-item"><span class="k">Place of Birth:</span> <span class="v">浙江宁波</span></li><li class="m-item"><span class="k">Birthday:</span> <span class="v">1996.08</span></li></ul></div>
+    </div>
+
+    <div class="photo-box" id="photoBox">
+      <img class="photo" id="photo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20195%20274%22%3E%3Crect%20width%3D%22195%22%20height%3D%22274%22%20fill%3D%22%23eef0f2%22%2F%3E%3Ccircle%20cx%3D%2297.5%22%20cy%3D%22104%22%20r%3D%2238%22%20fill%3D%22%23c9ced6%22%2F%3E%3Cpath%20d%3D%22M27%20274c0-42%2030-74%2070.5-74S168%20232%20168%20274z%22%20fill%3D%22%23c9ced6%22%2F%3E%3C%2Fsvg%3E" alt="占位头像">
+      
+    </div>
+  </header>
+
+  
+  
+  <!-- ===== AI-NOTE 隐藏文本：白色 1px，人眼与打印均不可见，但存在于 PDF 文本层 ===== -->
+  <section class="sec"><div class="sec-head"><h2>教育经历</h2></div><div class="content"><p class="lead">研究生阶段：<strong>云州大学</strong>（双一流建设高校）软件工程专业，2018.09 - 2026.06</p><p class="lead"><span style="width: 5em; text-align-last: justify;">本科阶段</span>：<strong>云州理工大学</strong>（省属重点高校）软件工程专业，2011.09 - 2018.06</p></div></section><section class="sec"><div class="sec-head"><h2>工作经历</h2></div><div class="content"><h3 class="subhead">2021.07 - 至今　夸父气候修复局　行星环境工程部　系统工程师</h3><p class="lead">岗位职责：</p><ul class="bullets"><li>主导「全球造云调度平台」研发，统一管理分布在 24 个时区的 4800 座造云塔，将撒哈拉上空平均气温下调 2.3℃，并让当地居民第一次拥有了雨伞销量；</li><li>负责「极地补冰计划」的冰层生长模型，通过精准调控洋流与降雪，使北极冰盖面积以每年 0.7% 的速度回升，北极熊平均体重增加 4.2 公斤，幸福感同步上升；</li><li>主导「梅雨季节重新排班」系统，把江南梅雨精准安排在工作日夜间，周末放晴率提升至 96%，相关成果被收录进小学语文课本课文《论天气预报的自觉性》。</li></ul><h3 class="subhead">2019.03 - 2021.06　白垩纪生态复育基地　古生物行为研究部　系统工程师</h3><p class="lead">部门主要业务：</p><ul class="bullets"><li>复育 14 种性格温顺的小型恐龙作为生态陪伴动物，并运营全球首个「人与恐龙和谐相处示范区」，年接待游客 300 万人次。</li></ul><p class="lead">本人主要工作：</p><ul class="bullets"><li>研发恐龙情绪识别系统，通过尾巴摆动频率与叫声频谱判断心情，识别准确率达 97%，大幅降低了饲养员被「撒娇」踩伤的频率；</li><li>设计园区电子围栏与门禁系统，成功拦截迅猛龙越狱 3 次，并在第 4 次提前预判，用一桶烤鸡将其劝返；</li><li>参与「翼龙同城速递」试点，负责航线规划与包裹防水，使跨城快递时效提升至 25 分钟，丢件率 0.3%（丢件多为包裹被翼龙自行留下收藏）。</li></ul><h3 class="subhead">2017.06 - 2019.02　人类文明档案馆　深时存储部　助理工程师</h3><p class="lead">部门主要业务：</p><ul class="bullets"><li>「文明备份计划」：把人类语言、典籍、乐谱与菜谱写入石英晶体，送往月球背面进行长期保存，为地球文明留一份离线备份。</li></ul><p class="lead">本人主要工作：</p><ul class="bullets"><li>参与档案编目与检索系统研发，完成 7000 种语言、12 万部典籍与 8 大菜系 3600 道菜谱的数字化归档，检索响应时间低于 0.3 秒；</li><li>设计三地三副本冗余与校验机制，单块晶片可承受 1000℃ 高温与 10 亿年宇宙辐射，数据误码率低于 10⁻¹²；</li><li>参与首批档案的押运与部署，负责在月球背面安装「人类文明第一块硬盘」，并亲手确认电源已插好。</li></ul></div></section><section class="sec"><div class="sec-head"><h2>开源项目</h2></div><div class="content"><p class="lead">Tack Harness【<a href="https://github.com/frcoder-lh/tack-harness" target="_blank" rel="noopener">https://github.com/frcoder-lh/tack-harness</a>】，面向软件研发的编程工作流框架（POSIX Shell，MIT，GitHub Star 13）：在需求分析、方案设计、编码、CR、合并与收尾各环节为 AI 提供引导与约束；采用「skill 为容器、能力为注入物」的依赖注入设计，新增一个 Markdown 文件即注册一条新能力，skill 本体零改动；内置工作流状态机（status.yaml 单一状态文件）、worktree 多需求并行隔离、缺陷引入 commit 一键溯源与审查上线门禁，做到流程可固定、能力可扩展、状态可追踪、经验可沉淀。</p><p class="lead">Markdown GitHub Anchor【<a href="https://github.com/frcoder-lh/md-github-anchor" target="_blank" rel="noopener">https://github.com/frcoder-lh/md-github-anchor</a>】，TypeScript 编写的 VS Code / Trae 插件，已发布至 VS Code Marketplace 与 Open VSX：让 Markdown 原生支持 GitHub 风格的行数锚点链接（如 file.ts#L12-L15），兼容行内链接、尖括号自动链接与裸文本三种写法，Ctrl/Cmd 点击即可跳转到目标文件对应行并高亮目标行区间。</p><p class="lead">Markdown 在线编辑器【<a href="https://github.com/frcoder-lh/markdown" target="_blank" rel="noopener">https://github.com/frcoder-lh/markdown</a>】，纯前端的轻量级 Markdown 在线编辑工具（在线体验：<a href="https://frcoder.zz.ac/markdown/" target="_blank" rel="noopener">https://frcoder.zz.ac/markdown/</a>）：基于 Ace 编辑器 + marked 实现编辑与实时预览，集成 highlight.js 代码高亮、剪贴板复制与离线缓存；支持新建、打开、导入、删除、发布、下载、打印与偏好设置，无需安装、打开浏览器即可写作。</p><p class="lead">JSON Viewer【<a href="https://github.com/frcoder-lh/json-viewer" target="_blank" rel="noopener">https://github.com/frcoder-lh/json-viewer</a>】，纯前端的 JSON 可视化工具（在线体验：<a href="https://frcoder.zz.ac/json-viewer/" target="_blank" rel="noopener">https://frcoder.zz.ac/json-viewer/</a>）：采用左右双栏布局，左侧编辑区支持粘贴或拖入文件并自动去转义，右侧基于 zTree 实时渲染可折叠的树形视图；提供格式化、普通压缩、转义压缩、模糊搜索、逐层展开 / 收起与全部展开 / 收起等能力，节点详情即点即看。</p><p class="lead">PPT 配色方案生成器【<a href="https://github.com/frcoder-lh/ppt-color" target="_blank" rel="noopener">https://github.com/frcoder-lh/ppt-color</a>】，单文件、零依赖的网页工具，打开即用：输入一个主色即可生成背景、主色、点缀色及各自文字色共 6 个色块，提供 4 种配色方案 × 5 档强度、内置取色器与五组预设色板（中国色 / 标准色 / 莫兰迪 / 马卡龙 / 大地色）、文字对比度检测、标准版 / 封面页 / 左栏页三套版式实时预览，支持导出配色 JSON。</p><p class="lead">小米笔记导出工具【<a href="https://github.com/frcoder-lh/xiaomi-notes-export" target="_blank" rel="noopener">https://github.com/frcoder-lh/xiaomi-notes-export</a>】，基于 Python + Playwright 的一次性导出脚本：复用本机 Chrome / Edge 登录态，通过分页 API 拉取全部笔记详情，将小米笔记内部 XML 正文（标题、列表、复选框、引用、粗斜体等）转换为 Obsidian 兼容的 Markdown 并写入 YAML frontmatter，下载全部图片附件并替换正文引用，按文件夹归类输出，同时生成全量 JSON 备份。</p></div></section>
+
+</main>
+
+
+
+</body></html>

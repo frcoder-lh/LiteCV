@@ -2,51 +2,27 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiteCV · 李慕珵 - AI 全栈工程师 · 简历</title>
+<title>LiteCV · 工作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%23222222'/%3E%3Cpath%20d='M6.5%204.5h7L18%209v10.5H6.5z'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M13.5%204.5V9H18'%20fill='none'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%2013h6M9%2016h4'%20stroke='%23fff'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="author" content="李慕珵">
-<meta name="description" content="李慕珵，AI 全栈工程师简历。">
-<meta name="keywords" content="李慕珵,AI全栈工程师,Java,服务端研发,全栈工程师,AI Agent,微服务,高并发,简历">
+<meta name="author" content="LiteCV">
+<meta name="description" content="LiteCV · 工作台：单文件、零依赖的在线简历工作台，支持本地编辑、更换头像、Markdown 导入导出与打印导出 PDF。">
+<meta name="keywords" content="LiteCV,轻简历,在线简历,简历工作台,简历模板,单文件简历,HTML简历,Markdown简历,导出PDF">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "李慕珵",
-  "jobTitle": "AI 全栈工程师",
-  "description": "李慕珵，AI 全栈工程师。",
-  "telephone": "138-0013-5678",
-  "email": "frcoder.lh@hotmail.com",
-  "sameAs": [
-    "https://github.com/frcoder-lh",
-    "http://blog.csdn.net/u012107143"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "杭州",
-    "addressCountry": "CN"
-  },
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "云州大学"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "云州理工大学"
-    }
-  ],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "夸父气候修复局"
-  },
-  "knowsAbout": [
-    "Java",
-    "微服务",
-    "AIGC 工程化",
-    "AI 全栈",
-    "AI Agent",
-    "音视频转写",
-    "高并发服务端架构"
-  ]
+  "@type": "WebApplication",
+  "name": "LiteCV · 工作台",
+  "alternateName": "轻简历",
+  "description": "单文件、零依赖的在线简历工作台，支持本地编辑、更换头像、Markdown 导入导出与打印导出 PDF。",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "需要支持现代 JavaScript 的浏览器",
+  "url": "https://frcoder-lh.github.io/LiteCV/",
+  "sameAs": "https://github.com/frcoder-lh/LiteCV",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
 }</script>
 <style>
   :root{
@@ -207,11 +183,12 @@
 
   ul.bullets{ list-style:none; margin:4px 0 0; padding:0; }
   ul.bullets li{
-    position:relative; padding-left:1.2em; margin:1px 0;
+    padding-left:1.2em; text-indent:-1.2em; margin:1px 0;
     font-size:13px; line-height:1.7; color:var(--text);
   }
   ul.bullets li::before{
-    content:"➢"; position:absolute; left:0; top:0.02em;
+    content:"➢"; display:inline-block; width:1.3em;
+    text-indent:0; vertical-align:0.08em;
     font-size:12px; color:var(--text); line-height:1.72;
   }
 
@@ -260,7 +237,7 @@
   }
   body.dragging #dropMask{ display:flex; }
 
-  /* ===== 保存提示 ===== */
+  /* ===== 下载工作台提示 ===== */
   .toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
     max-width:80vw; z-index:99; pointer-events:none;
@@ -334,16 +311,17 @@
       <path d="M9 13h6M9 16h4"></path>
     </svg>LiteCV
   </span>
-  <button class="btn" id="btnEdit" type="button">编辑模式</button>
+  <button class="btn" id="btnEdit" type="button">编辑</button>
+  <button class="btn" id="btnSave" type="button" title="下载工作台（Ctrl/Cmd + S）">下载工作台</button>
   <div class="menu" id="ioMenu">
     <button class="btn" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ioMenuPanel">导入 / 导出 ▾</button>
     <div class="menu-panel" id="ioMenuPanel" role="menu" hidden="">
       <button class="menu-item" id="btnImportMd" type="button" role="menuitem">导入 MD</button>
       <button class="menu-item" id="btnExportMd" type="button" role="menuitem">导出 MD</button>
-      <button class="menu-item" id="btnSave" type="button" role="menuitem">导出 HTML</button>
+      <button class="menu-item" id="btnExportHtml" type="button" role="menuitem">导出 HTML</button>
+      <button class="menu-item" id="btnExportPdf" type="button" role="menuitem">导出 PDF</button>
     </div>
   </div>
-  <button class="btn" id="btnPrint" type="button">打印 / 导出 PDF</button>
 </div>
 
 <!-- ===== 拖拽导入遮罩 ===== -->
@@ -381,7 +359,8 @@
   const body = document.body;
   const btnEdit = document.getElementById('btnEdit');
   const btnSave = document.getElementById('btnSave');
-  const btnPrint = document.getElementById('btnPrint');
+  const btnExportHtml = document.getElementById('btnExportHtml');
+  const btnExportPdf = document.getElementById('btnExportPdf');
   const btnExportMd = document.getElementById('btnExportMd');
   const btnImportMd = document.getElementById('btnImportMd');
   const ioMenu = document.getElementById('ioMenu');
@@ -400,7 +379,7 @@
   let startInUnsupported = false;
   let editBeforePrint = false;
 
-  // 弹出保存窗口：同一会话内通过 startIn 打开上次选择的文件夹
+  // 弹出下载工作台窗口：同一会话内通过 startIn 打开上次选择的文件夹
   async function pickSaveHandle(options) {
     if (lastPickedHandle && !startInUnsupported) {
       try {
@@ -443,7 +422,7 @@
       el.setAttribute('contenteditable', on ? 'true' : 'false');
     });
     btnEdit.classList.toggle('on', on);
-    btnEdit.textContent = on ? '完成编辑' : '编辑模式';
+    btnEdit.textContent = on ? '完成编辑' : '编辑';
   }
 
   // 初始为浏览态：标签仍是 contenteditable="true"，但默认不可误触编辑
@@ -454,8 +433,8 @@
     setEditing(!body.classList.contains('editing'));
   });
 
-  // 打印按钮只在浏览态显示，直接调起打印即可
-  btnPrint.addEventListener('click', function () { window.print(); });
+  // 导出 PDF（调起打印，选择「另存为 PDF」）
+  btnExportPdf.addEventListener('click', function () { window.print(); });
 
   /* ===== 通用工具：提示 / 下载 / 读文件 ===== */
   let toastTimer = null;
@@ -491,8 +470,8 @@
     else reader.readAsText(file, 'utf-8');
   }
 
-  /* ===== 导出 HTML（写回本地文件） ===== */
-  // 把当前 DOM 还原成一份「干净的」HTML 源码
+  /* ===== 下载工作台（导出可编辑 HTML，写回本地文件） ===== */
+  // 把当前 DOM 还原成一份「干净的」可编辑 HTML 源码
   function snapshotHTML() {
     const clone = document.documentElement.cloneNode(true);
     const cbody = clone.querySelector('body');
@@ -505,6 +484,12 @@
     if (cloneMenuBtn) cloneMenuBtn.setAttribute('aria-expanded', 'false');
     const cloneMenuPanel = clone.querySelector('#ioMenuPanel');
     if (cloneMenuPanel) cloneMenuPanel.setAttribute('hidden', '');
+    // 编辑态保存时，按钮还原为初始「编辑」文案与样式
+    const cloneEditBtn = clone.querySelector('#btnEdit');
+    if (cloneEditBtn) {
+      cloneEditBtn.classList.remove('on');
+      cloneEditBtn.textContent = '编辑';
+    }
     // 源码里所有可编辑块统一写回 contenteditable="true"
     clone.querySelectorAll('[contenteditable]').forEach(function (el) {
       el.setAttribute('contenteditable', 'true');
@@ -514,15 +499,24 @@
     return '<!DOCTYPE html>\n' + clone.outerHTML;
   }
 
-  // 导出文件名取自网页 title，过滤文件名非法字符
+  // 导出文件名取自页面上的姓名与职位，过滤文件名非法字符
   function fileBaseName() {
-    const t = (document.title || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const name = textOf(document.querySelector('.name'));
+    const role = textOf(document.querySelector('.role'));
+    const fileName = 'LiteCV · ' + (role ? (name || '简历') + ' - ' + role + ' · 简历' : (name ? name + ' - 简历' : '简历'));
+    const t = fileName.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
     return t || '简历';
+  }
+
+  // 工作台文件名取自网页 title，过滤文件名非法字符
+  function workbenchFileName() {
+    const t = (document.title || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return t || 'LiteCV · 工作台';
   }
 
   async function saveFile() {
     const html = snapshotHTML();
-    const name = fileBaseName() + '.html';
+    const name = workbenchFileName() + '.html';
 
     // 1) 优先使用文件系统接口，直接覆盖原文件
     if (window.showSaveFilePicker) {
@@ -541,7 +535,7 @@
           const writable = await fileHandle.createWritable();
           await writable.write(html);
           await writable.close();
-          toast('已导出 HTML「' + name + '」');
+          toast('已下载工作台「' + name + '」');
           return;
         }
       } catch (err) {
@@ -556,6 +550,119 @@
   }
 
   btnSave.addEventListener('click', saveFile);
+
+  /* ===== 导出纯展示 HTML（去掉全部交互，仅保留文本与样式） ===== */
+  // 从页面内容提取当前简历的个人信息，供纯展示 HTML 写入 SEO 元数据
+  function collectPersonSeo() {
+    const name = textOf(document.querySelector('.name'));
+    const role = textOf(document.querySelector('.role'));
+    const seo = { name: name, role: role, phone: '', email: '', city: '', sameAs: [] };
+    document.querySelectorAll('#metaList .m-item').forEach(function (li) {
+      const k = textOf(li.querySelector('.k')).toLowerCase();
+      const v = li.querySelector('.v') || li;
+      const text = textOf(v);
+      const mail = v.querySelector('a[href^="mailto:"]');
+      if (mail && !seo.email) seo.email = (mail.getAttribute('href') || '').slice(7);
+      if (!seo.phone && /(phone|tel|mobile|电话|手机)/.test(k)) seo.phone = text.replace(/\s+/g, '');
+      if (!seo.email && /(email|mail|邮箱)/.test(k)) seo.email = text;
+      if (!seo.city && /(city|城市|所在)/.test(k)) seo.city = text;
+      v.querySelectorAll('a[href]').forEach(function (a) {
+        const href = a.getAttribute('href') || '';
+        if (/^https?:\/\//i.test(href) && seo.sameAs.indexOf(href) === -1) seo.sameAs.push(href);
+      });
+    });
+    if (!seo.email) {
+      const mail = document.querySelector('#metaList a[href^="mailto:"]');
+      if (mail) seo.email = (mail.getAttribute('href') || '').slice(7);
+    }
+    return seo;
+  }
+
+  function personLd(seo) {
+    const name = seo.name || '个人简历';
+    const ld = { '@context': 'https://schema.org', '@type': 'Person', name: name };
+    if (seo.role) ld.jobTitle = seo.role;
+    ld.description = name + (seo.role ? '，' + seo.role : '') + '简历。';
+    if (seo.phone) ld.telephone = seo.phone;
+    if (seo.email) ld.email = seo.email;
+    if (seo.sameAs.length) ld.sameAs = seo.sameAs;
+    if (seo.city) ld.address = { '@type': 'PostalAddress', addressLocality: seo.city, addressCountry: 'CN' };
+    return ld;
+  }
+
+  // 纯展示 HTML 是个人简历：把 title / description / keywords / JSON-LD 换成当前简历的个人信息
+  function applyDisplaySEO(clone) {
+    const seo = collectPersonSeo();
+    const personName = seo.name || '个人简历';
+    const title = 'LiteCV · ' + (seo.role ? personName + ' - ' + seo.role + ' · 简历' : personName + ' - 简历');
+    const desc = personName + (seo.role ? '，' + seo.role : '') + '简历。';
+    const keywords = [personName, seo.role, '简历'].filter(Boolean).join(',');
+    const setMeta = function (name, content) {
+      const el = clone.querySelector('meta[name="' + name + '"]');
+      if (el) el.setAttribute('content', content);
+    };
+    const titleEl = clone.querySelector('title');
+    if (titleEl) titleEl.textContent = title;
+    setMeta('author', personName);
+    setMeta('description', desc);
+    setMeta('keywords', keywords);
+    const ldEl = clone.querySelector('script[type="application/ld+json"]');
+    if (ldEl) ldEl.textContent = JSON.stringify(personLd(seo), null, 2);
+  }
+
+  function snapshotDisplayHTML() {
+    const clone = document.documentElement.cloneNode(true);
+
+    // 去掉可执行脚本，仅保留 SEO 用的 JSON-LD 结构化数据
+    clone.querySelectorAll('script').forEach(function (s) {
+      if ((s.getAttribute('type') || '').toLowerCase() !== 'application/ld+json') s.remove();
+    });
+
+    // 去掉工具条、遮罩、隐藏输入框、恢复照片按钮、提示条与 AI 专用隐藏文本
+    ['.toolbar', '#dropMask', '#photoInput', '#mdInput', '.photo-reset', '.toast', '.ai-note'].forEach(function (sel) {
+      clone.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+    });
+
+    // 去掉所有编辑 / 交互痕迹
+    ['contenteditable', 'data-field', 'data-ai-note', 'spellcheck'].forEach(function (attr) {
+      clone.querySelectorAll('[' + attr + ']').forEach(function (el) { el.removeAttribute(attr); });
+    });
+    const clonePhotoBox = clone.querySelector('#photoBox');
+    if (clonePhotoBox) clonePhotoBox.removeAttribute('title');
+    const cbody = clone.querySelector('body');
+    if (cbody) {
+      cbody.removeAttribute('class');
+      cbody.removeAttribute('style');
+    }
+    applyDisplaySEO(clone);
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  async function exportDisplayHTML() {
+    const html = snapshotDisplayHTML();
+    const name = fileBaseName() + '.html';
+
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await pickSaveHandle({
+          suggestedName: name,
+          types: [{ description: 'HTML 文件', accept: { 'text/html': ['.html'] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(html);
+        await writable.close();
+        toast('已导出纯展示 HTML「' + name + '」');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    downloadFile(name, html, 'text/html;charset=utf-8');
+    toast('已导出纯展示 HTML「' + name + '」');
+  }
+
+  btnExportHtml.addEventListener('click', exportDisplayHTML);
 
   /* ===== Markdown 导出 / 导入 ===== */
   function textOf(el) {
@@ -901,24 +1008,6 @@
     return el;
   }
 
-  // 导入新内容后，同步更新页面标题与结构化数据
-  function updateMeta(name, role) {
-    if (name) {
-      document.title = 'LiteCV · ' + (role ? name + ' - ' + role + ' · 简历' : name + ' - 简历');
-      const author = document.querySelector('meta[name="author"]');
-      if (author) author.setAttribute('content', name);
-    }
-    const ld = document.querySelector('script[type="application/ld+json"]');
-    if (ld && (name || role)) {
-      try {
-        const info = JSON.parse(ld.textContent);
-        if (name) info.name = name;
-        if (role) info.jobTitle = role;
-        ld.textContent = JSON.stringify(info, null, 2);
-      } catch (err) { /* 结构化数据格式异常时忽略 */ }
-    }
-  }
-
   function applyMarkdown(data) {
     const page = document.getElementById('resume');
 
@@ -927,7 +1016,6 @@
     const roleEl = document.querySelector('.role');
     if (data.name && nameEl) nameEl.textContent = data.name;
     if (data.role && roleEl) roleEl.textContent = data.role;
-    updateMeta(data.name, data.role);
 
     // 个人信息：每个无序列表独立重建；偶数项 grid、奇数项 flex
     const metaList = document.getElementById('metaList');
@@ -1078,7 +1166,7 @@
   });
   window.addEventListener('blur', endDrag);
 
-  // Ctrl/Cmd + S 保存
+  // Ctrl/Cmd + S 下载工作台
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 's') {
       e.preventDefault();
@@ -1086,12 +1174,110 @@
     }
   });
 
+  // 打印时只对会被行尾拆开的中文词语做局部 nowrap 保护，保留浏览器自然折行与满行效果
+  let cjkGuardSpans = [];
+  function restoreCJKWordGuards() {
+    cjkGuardSpans.forEach(function (span) {
+      const parent = span.parentNode;
+      if (!parent) return;
+      parent.replaceChild(document.createTextNode(span.textContent), span);
+      parent.normalize();
+    });
+    cjkGuardSpans = [];
+  }
+  function protectCJKWordsForPrint() {
+    restoreCJKWordGuards();
+    if (!window.Intl || !Intl.Segmenter) return;
+    // beforeprint 触发时部分浏览器仍按屏幕媒体排版；临时把 @media print 规则
+    // 套用到屏幕上测量，确保护行结果与真正打印出的打印版式一致。
+    const printMeasureStyle = document.createElement('style');
+    let printCss = '';
+    Array.from(document.styleSheets).forEach(function (sheet) {
+      let rules;
+      try { rules = sheet.cssRules; } catch (e) { return; }
+      Array.from(rules || []).forEach(function (rule) {
+        if (rule.type === CSSRule.MEDIA_RULE && /print/i.test(rule.conditionText || (rule.media && rule.media.mediaText) || '')) {
+          printCss += rule.cssText.replace(/^@media[^{]*\{/, '').replace(/\}\s*$/, '');
+        }
+      });
+    });
+    if (printCss) {
+      printMeasureStyle.textContent = printCss;
+      document.head.appendChild(printMeasureStyle);
+    }
+    try {
+      runCJKWordGuard();
+    } finally {
+      printMeasureStyle.remove();
+    }
+  }
+  function runCJKWordGuard() {
+    const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' });
+    const cjk = /[\u3400-\u9fff]/;
+    const skipTags = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, OPTION: 1, INPUT: 1 };
+    for (let iter = 0; iter < 12; iter++) {
+      const nodes = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = n.parentElement;
+          if (!p || skipTags[p.tagName]) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest('.ai-note, .toolbar, .no-print, [data-ai-note]')) return NodeFilter.FILTER_REJECT;
+          if (!cjk.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let changed = 0;
+      nodes.forEach(function (node) {
+        const segs = Array.from(segmenter.segment(node.nodeValue));
+        let offset = 0;
+        const badFlags = segs.map(function (seg) {
+          const str = seg.segment;
+          const start = offset;
+          const end = offset + str.length;
+          offset = end;
+          if (!(seg.isWordLike && str.length >= 2 && cjk.test(str))) return false;
+          try {
+            const r = document.createRange();
+            r.setStart(node, start);
+            r.setEnd(node, end);
+            const rects = Array.from(r.getClientRects()).filter(function (x) { return x.width > 0.1 && x.height > 0.1; });
+            if (rects.length > 1) {
+              const tops = new Set(rects.map(function (x) { return Math.round(x.top * 2); }));
+              return tops.size > 1;
+            }
+          } catch (e) {}
+          return false;
+        });
+        if (!badFlags.some(Boolean)) return;
+        const frag = document.createDocumentFragment();
+        segs.forEach(function (seg, i) {
+          if (badFlags[i]) {
+            const span = document.createElement('span');
+            span.style.whiteSpace = 'nowrap';
+            span.textContent = seg.segment;
+            cjkGuardSpans.push(span);
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(seg.segment));
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+        changed++;
+      });
+      if (!changed) break;
+    }
+  }
+
   // Ctrl/Cmd + P 打印时临时收起编辑态（AI 文本随之隐藏），打印结束后恢复
   window.addEventListener('beforeprint', function () {
     editBeforePrint = body.classList.contains('editing');
     if (editBeforePrint) setEditing(false);
+    protectCJKWordsForPrint();
   });
   window.addEventListener('afterprint', function () {
+    restoreCJKWordGuards();
     if (editBeforePrint) setEditing(true);
     editBeforePrint = false;
   });
@@ -1238,10 +1424,6 @@
   document.addEventListener('input', function (e) {
     const el = e.target;
     if (!el || !el.closest) return;
-    // 手动改姓名 / 职位时同步 title、meta author 与 JSON-LD
-    if (el.classList && (el.classList.contains('name') || el.classList.contains('role'))) {
-      updateMeta(textOf(document.querySelector('.name')), textOf(document.querySelector('.role')));
-    }
     const own = el.closest('a[href]'); // 光标就在 a 内部
     if (own) {
       const next = normalizeHref(own);
